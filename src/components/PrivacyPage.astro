@@ -31,7 +31,7 @@ const getLocalizedPath = (targetLoc: Locale) => {
       <div class="flex items-center justify-between">
         <a
           href={homeUrl}
-          class="inline-flex items-center gap-2 text-xs font-mono text-[#7b817a] hover:text-[#20221f] transition-colors group"
+          class="inline-flex items-center gap-2 text-xs font-mono text-[#4a4e49] hover:text-[#20221f] transition-colors group"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
           <span>{p.backLink}</span>
@@ -63,7 +63,7 @@ const getLocalizedPath = (targetLoc: Locale) => {
         <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-[#20221f]">
           {p.title}
         </h1>
-        <p class="text-xs sm:text-sm font-mono text-[#7b817a]">
+        <p class="text-xs sm:text-sm font-mono text-[#4a4e49]">
           {p.effectiveDate} • Application: <span class="font-semibold text-[#20221f]">Kiroku (kiroku.xyz)</span>
         </p>
       </header>
@@ -110,7 +110,7 @@ const getLocalizedPath = (targetLoc: Locale) => {
                       )}
                       <span>{card.title}</span>
                     </div>
-                    <p class="text-[#7b817a] font-sans">{card.desc}</p>
+                    <p class="text-[#4a4e49] font-sans">{card.desc}</p>
                   </div>
                 ))}
               </div>
@@ -120,7 +120,7 @@ const getLocalizedPath = (targetLoc: Locale) => {
       </div>
 
       {/* Footer */}
-      <footer class="pt-8 border-t border-[#e2e5df] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#7b817a]">
+      <footer class="pt-8 border-t border-[#e2e5df] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#4a4e49]">
         <p>© {new Date().getFullYear()} Kiroku. All rights reserved.</p>
         <div class="flex items-center gap-4">
           <a href={termsUrl} class="hover:text-[#20221f] underline">

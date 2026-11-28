@@ -54,14 +54,26 @@ const isRootPage = cleanPath === '/' && lang === 'en';
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} style="background-color: #f8f8f6; color: #20221f;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="keywords" content="markdown notes, katex math editor, local-first notes, private notebook, minimal writing workspace, document hierarchy, cloud sync notes, kiroku" />
+
+    {/* Instant Critical Style to Prevent Black Screen / Flash in Dark Mode */}
+    <style>
+      :root { color-scheme: light; }
+      html, body {
+        background-color: #f8f8f6 !important;
+        color: #20221f !important;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
 
     {/* Canonical URL */}
     <link rel="canonical" href={pageCanonical} />
@@ -101,13 +113,26 @@ const isRootPage = cleanPath === '/' && lang === 'en';
     {/* Author Info */}
     <meta name="author" content="Ullas Kunder" />
 
-    {/* Preconnect & Google Fonts */}
+    {/* Preconnect & High-Performance Non-blocking Fonts */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
 
     {/* Structured Data (JSON-LD) for Search Engines */}
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -174,7 +199,7 @@ const isRootPage = cleanPath === '/' && lang === 'en';
       </script>
     )}
   </head>
-  <body class="min-h-screen bg-[#f8f8f6] text-[#20221f] selection:bg-[#56715b]/20 selection:text-[#20221f]">
+  <body class="min-h-screen bg-[#f8f8f6] text-[#20221f] selection:bg-[#56715b]/20 selection:text-[#20221f]" style="background-color: #f8f8f6; color: #20221f;">
     <slot />
   </body>
 </html>

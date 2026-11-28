@@ -50,6 +50,14 @@ const termsUrl = getLocalizedPath(lang, "/terms");
 >
   <div class="min-h-screen bg-[#f8f8f6] text-[#20221f]">
 
+    {/* Skip Link for Accessibility */}
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3 focus:py-1.5 focus:bg-[#56715b] focus:text-white focus:rounded-md focus:shadow-md text-xs font-mono"
+    >
+      Skip to content
+    </a>
+
     {/* FLOATING PILL HEADER */}
     <header class="fixed top-3 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] sm:w-[92%] max-w-4xl">
       <div class="bg-[#fdfdfb]/90 backdrop-blur-md border border-[#e2e5df] rounded-full px-3.5 sm:px-5 h-12 sm:h-13 flex items-center justify-between shadow-sm transition-all hover:border-[#56715b]/30">
@@ -226,6 +234,9 @@ const termsUrl = getLocalizedPath(lang, "/terms");
       </div>
     </header>
 
+    {/* Main Landmark Wrapping Primary Content for Screen Readers & Accessibility */}
+    <main id="main-content">
+
     {/* 1. HERO SECTION */}
     <section class="relative pt-28 sm:pt-36 pb-8 sm:pb-12 px-4 sm:px-6 max-w-4xl mx-auto text-center flex flex-col items-center">
       {/* Subtle background glow */}
@@ -254,7 +265,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
       </p>
 
       {/* Target Audience / Who It's For */}
-      <p class="text-xs sm:text-sm text-[#7b817a] font-mono max-w-xl mx-auto mb-7 sm:mb-9 text-balance">
+      <p class="text-xs sm:text-sm text-[#383b37] font-mono max-w-xl mx-auto mb-7 sm:mb-9 text-balance">
         {t.hero.audience}
       </p>
 
@@ -796,12 +807,12 @@ const termsUrl = getLocalizedPath(lang, "/terms");
 
     {/* 8. CLOSING CALL TO ACTION BANNER */}
     <section class="py-10 sm:py-16 px-4 sm:px-6 max-w-4xl mx-auto text-center scroll-mt-20">
-      <div class="p-6 sm:p-10 rounded-2xl bg-[#56715b] text-[#f8f8f6] shadow-xl relative overflow-hidden">
+      <div class="p-6 sm:p-10 rounded-2xl bg-[#48634e] text-[#ffffff] shadow-xl relative overflow-hidden">
         <div class="relative z-10">
           <h2 class="text-2xl sm:text-4xl font-serif font-medium mb-3 text-balance">
             {t.ctaBanner.title}
           </h2>
-          <p class="text-xs sm:text-base text-[#f8f8f6]/80 max-w-xl mx-auto mb-6 sm:mb-8 text-balance">
+          <p class="text-xs sm:text-base text-white/95 max-w-xl mx-auto mb-6 sm:mb-8 text-balance font-medium">
             {t.ctaBanner.subhead}
           </p>
           <div class="flex flex-col items-center justify-center gap-3">
@@ -812,13 +823,15 @@ const termsUrl = getLocalizedPath(lang, "/terms");
               <span>{t.ctaBanner.cta}</span>
               <ArrowRight className="size-3.5 sm:size-4 shrink-0" />
             </a>
-            <p class="text-xs text-[#f8f8f6]/85 font-mono mt-1">
-              {t.ctaBanner.loginPrompt} <a href="https://app.kiroku.xyz/sign-in" class="text-white underline font-semibold hover:text-[#f8f8f6]">{t.ctaBanner.loginLink}</a>
+            <p class="text-xs text-white font-mono mt-1">
+              {t.ctaBanner.loginPrompt} <a href="https://app.kiroku.xyz/sign-in" class="text-white underline font-bold hover:text-[#f8f8f6]">{t.ctaBanner.loginLink}</a>
             </p>
           </div>
         </div>
       </div>
     </section>
+
+    </main>
 
     {/* 9. FOOTER */}
     <footer class="py-8 sm:py-10 px-4 sm:px-6 border-t border-[#e2e5df] text-xs text-[#50544f]">
