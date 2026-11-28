@@ -1,0 +1,952 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+  ArrowRight,
+  Feather,
+  Zap,
+  ShieldCheck,
+  Check,
+  Sparkles,
+  Layers,
+  BookOpen,
+  Cloud,
+  Brain,
+  Mic,
+  Key,
+  HardDrive,
+  Building2,
+  FolderTree,
+  FileText,
+  ChevronRight,
+  Menu,
+  X,
+  Globe,
+} from "lucide-react";
+import { translations, locales, languageNames, type Locale } from "../i18n/translations";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+const t = translations[lang] || translations.en;
+
+const getLocalizedPath = (targetLocale: Locale, path: string = "") => {
+  const cleanPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
+  if (targetLocale === "en") {
+    return cleanPath || "/";
+  }
+  return `/${targetLocale}${cleanPath}`;
+};
+
+const privacyUrl = getLocalizedPath(lang, "/privacy");
+const termsUrl = getLocalizedPath(lang, "/terms");
+---
+
+<Layout
+  title={t.metaTitle}
+  description={t.metaDesc}
+  lang={lang}
+>
+  <div class="min-h-screen bg-[#f8f8f6] text-[#20221f]">
+
+    {/* FLOATING PILL HEADER */}
+    <header class="fixed top-3 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] sm:w-[92%] max-w-4xl">
+      <div class="bg-[#fdfdfb]/90 backdrop-blur-md border border-[#e2e5df] rounded-full px-3.5 sm:px-5 h-12 sm:h-13 flex items-center justify-between shadow-sm transition-all hover:border-[#56715b]/30">
+
+        {/* Left: Logo */}
+        <a href={getLocalizedPath(lang)} class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+          <img
+            src="/animated.svg"
+            alt="Kiroku Logo"
+            width="32"
+            height="32"
+            class="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-105"
+            loading="eager"
+          />
+          <span class="font-semibold text-sm sm:text-base tracking-tight text-[#20221f]">
+            Kiroku
+          </span>
+        </a>
+
+        {/* Center: Desktop Nav Links */}
+        <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-[#50544f]">
+          <a href="#showcase" class="hover:text-[#20221f] transition-colors">{t.nav.preview}</a>
+          <a href="#features" class="hover:text-[#20221f] transition-colors">{t.nav.features}</a>
+          <a href="#hierarchy" class="hover:text-[#20221f] transition-colors">{t.nav.structure}</a>
+          <a href="#sync" class="hover:text-[#20221f] transition-colors">{t.nav.sync}</a>
+          <a href="#pricing" class="hover:text-[#20221f] transition-colors">{t.nav.pricing}</a>
+          <a href="#roadmap" class="hover:text-[#20221f] transition-colors">{t.nav.roadmap}</a>
+        </nav>
+
+        {/* Right: Actions, Language Switcher & Login */}
+        <div class="flex items-center gap-2 sm:gap-2.5">
+
+          {/* Desktop Language Selector Dropdown */}
+          <div class="relative group hidden sm:block" id="lang-picker">
+            <button
+              id="lang-picker-btn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-full hover:bg-[#e9eee8] text-[#50544f] hover:text-[#20221f] text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              aria-label="Change language"
+              aria-expanded="false"
+            >
+              <Globe className="size-3.5 text-[#56715b]" />
+              <span>{languageNames[lang].flag}</span>
+            </button>
+            {/* Seamless bridge container: starts immediately at top-full, uses pt-1.5 so cursor never leaves hit area */}
+            <div
+              id="lang-picker-dropdown"
+              class="absolute right-0 top-full pt-1.5 w-36 transition-all duration-150 z-50 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto"
+            >
+              <div class="py-1 bg-[#fdfdfb] border border-[#e2e5df] rounded-xl shadow-lg font-mono text-xs">
+                {locales.map((loc) => (
+                  <a
+                    href={getLocalizedPath(loc)}
+                    class={`px-3 py-1.5 flex items-center justify-between hover:bg-[#e9eee8] transition-colors ${loc === lang ? 'text-[#56715b] font-bold bg-[#e9eee8]/50' : 'text-[#20221f]'}`}
+                  >
+                    <span>{languageNames[loc].nativeName}</span>
+                    <span class="text-[10px] text-[#7b817a]">{loc.toUpperCase()}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://app.kiroku.xyz/sign-up"
+            class="hidden md:inline-block text-xs font-medium text-[#50544f] hover:text-[#20221f] transition-colors px-2 py-1"
+          >
+            {t.nav.login}
+          </a>
+
+          <a
+            href="https://app.kiroku.xyz"
+            class="hidden md:flex bg-[#56715b] text-[#f8f8f6] text-xs px-4 py-2 rounded-full font-medium hover:bg-[#56715b]/90 transition-all items-center gap-1.5 shadow-sm whitespace-nowrap"
+          >
+            <span>{t.nav.startFree}</span>
+            <ArrowRight className="size-3.5" />
+          </a>
+
+          {/* Mobile Nav Hamburger */}
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden size-9 rounded-full bg-[#e9eee8] text-[#20221f] flex items-center justify-center hover:bg-[#e2e5df] transition-colors cursor-pointer"
+            aria-label="Toggle navigation menu"
+            type="button"
+          >
+            <span id="menu-icon-open"><Menu className="size-4.5 text-[#20221f]" /></span>
+            <span id="menu-icon-close" class="hidden"><X className="size-4.5 text-[#20221f]" /></span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Dropdown Card */}
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden mt-2 p-3.5 rounded-2xl bg-[#fdfdfb]/95 backdrop-blur-lg border border-[#e2e5df] shadow-lg flex flex-col gap-1.5 font-mono text-xs"
+      >
+        <a
+          href="#showcase"
+          class="px-3.5 py-2 rounded-xl hover:bg-[#e9eee8] text-[#20221f] transition-colors flex items-center justify-between"
+        >
+          <span>{t.nav.preview}</span>
+          <ChevronRight className="size-3.5 text-[#7b817a]" />
+        </a>
+        <a
+          href="#features"
+          class="px-3.5 py-2 rounded-xl hover:bg-[#e9eee8] text-[#20221f] transition-colors flex items-center justify-between"
+        >
+          <span>{t.nav.features}</span>
+          <ChevronRight className="size-3.5 text-[#7b817a]" />
+        </a>
+        <a
+          href="#hierarchy"
+          class="px-3.5 py-2 rounded-xl hover:bg-[#e9eee8] text-[#20221f] transition-colors flex items-center justify-between"
+        >
+          <span>{t.nav.structure}</span>
+          <ChevronRight className="size-3.5 text-[#7b817a]" />
+        </a>
+        <a
+          href="#sync"
+          class="px-3.5 py-2 rounded-xl hover:bg-[#e9eee8] text-[#20221f] transition-colors flex items-center justify-between"
+        >
+          <span>{t.nav.sync}</span>
+          <ChevronRight className="size-3.5 text-[#7b817a]" />
+        </a>
+        <a
+          href="#pricing"
+          class="px-3.5 py-2 rounded-xl hover:bg-[#e9eee8] text-[#20221f] transition-colors flex items-center justify-between"
+        >
+          <span>{t.nav.pricing}</span>
+          <ChevronRight className="size-3.5 text-[#7b817a]" />
+        </a>
+        <a
+          href="#roadmap"
+          class="px-3.5 py-2 rounded-xl hover:bg-[#e9eee8] text-[#20221f] transition-colors flex items-center justify-between"
+        >
+          <span>{t.nav.roadmap}</span>
+          <ChevronRight className="size-3.5 text-[#7b817a]" />
+        </a>
+
+        {/* Mobile Language Switcher Pills */}
+        <div class="p-2 border-t border-[#e2e5df] flex items-center justify-between gap-1">
+          <span class="text-[10px] text-[#7b817a] font-mono flex items-center gap-1">
+            <Globe className="size-3 text-[#56715b]" /> Lang:
+          </span>
+          <div class="flex items-center gap-1">
+            {locales.map((loc) => (
+              <a
+                href={getLocalizedPath(loc)}
+                class={`px-2 py-1 rounded-md text-[11px] font-mono font-medium ${loc === lang ? 'bg-[#56715b] text-[#f8f8f6]' : 'bg-[#e9eee8] text-[#20221f] hover:bg-[#e2e5df]'}`}
+              >
+                {loc.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[#e2e5df] flex flex-col gap-2">
+          <a
+            href="https://app.kiroku.xyz"
+            class="w-full py-2.5 rounded-xl bg-[#56715b] text-[#f8f8f6] font-medium flex items-center justify-center gap-2 shadow-xs"
+          >
+            <span>{t.nav.startFree}</span>
+            <ArrowRight className="size-3.5" />
+          </a>
+          <a
+            href="https://app.kiroku.xyz/sign-up"
+            class="w-full py-2 rounded-xl text-center text-[#50544f] hover:text-[#20221f] font-medium"
+          >
+            {t.nav.login}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    {/* 1. HERO SECTION */}
+    <section class="relative pt-28 sm:pt-36 pb-8 sm:pb-12 px-4 sm:px-6 max-w-4xl mx-auto text-center flex flex-col items-center">
+      {/* Subtle background glow */}
+      <div class="absolute top-20 left-1/2 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-[#f1e7d6]/60 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+      {/* Logo */}
+      <div class="mb-6 sm:mb-8 flex flex-col items-center">
+        <img
+          src="/animated.svg"
+          alt="Kiroku Logo"
+          width="200"
+          height="200"
+          class="h-24 sm:h-32 md:h-36 w-auto max-w-[80vw] object-contain drop-shadow-sm"
+          loading="eager"
+        />
+      </div>
+
+      {/* Headline */}
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.18] sm:leading-[1.15] text-[#20221f] max-w-3xl mb-4 sm:mb-5 font-serif text-balance">
+        {t.hero.headline}
+      </h1>
+
+      {/* Subheadline */}
+      <p class="text-sm sm:text-base md:text-lg text-[#50544f] max-w-2xl leading-relaxed font-normal mb-7 sm:mb-9 text-balance">
+        {t.hero.subhead}
+      </p>
+
+      {/* CTA Button Group */}
+      <div class="flex flex-col items-center justify-center gap-3 mb-6 sm:mb-8 w-full max-w-sm sm:max-w-none">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <a
+            href="https://app.kiroku.xyz"
+            class="w-full sm:w-auto h-12 px-8 rounded-full bg-[#56715b] text-[#f8f8f6] text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#56715b]/90 active:scale-95 transition-all shadow-md hover:shadow-lg whitespace-nowrap"
+          >
+            <span>{t.hero.ctaPrimary}</span>
+            <ArrowRight className="size-4" />
+          </a>
+
+          <a
+            href="#sync"
+            class="text-xs sm:text-sm text-[#50544f] hover:text-[#20221f] font-medium px-4 py-2 rounded-full hover:bg-[#e9eee8] transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>{t.hero.ctaSecondary}</span>
+            <ChevronRight className="size-3.5 text-[#50544f]" />
+          </a>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-[#50544f] font-mono">
+          {t.hero.reassurance}
+        </p>
+      </div>
+
+      {/* Minimalist Feature Checkmarks */}
+      <div class="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-2 text-xs font-mono text-[#50544f]">
+        <span class="flex items-center gap-1.5"><Check className="size-3.5 text-[#56715b]" /> {t.hero.chips.local}</span>
+        <span class="flex items-center gap-1.5"><Check className="size-3.5 text-[#56715b]" /> {t.hero.chips.math}</span>
+        <span class="flex items-center gap-1.5"><Check className="size-3.5 text-[#56715b]" /> {t.hero.chips.offline}</span>
+        <span class="flex items-center gap-1.5"><Check className="size-3.5 text-[#56715b]" /> {t.hero.chips.export}</span>
+      </div>
+    </section>
+
+    {/* 2. PRODUCT SHOWCASE */}
+    <section id="showcase" class="py-6 sm:py-10 px-2 sm:px-6 max-w-6xl mx-auto scroll-mt-24 sm:scroll-mt-28 relative z-20">
+      <div class="flex items-center justify-between px-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-[10px] font-semibold">
+          {t.showcase.badge}
+        </span>
+        <span class="text-[11px] font-mono text-[#50544f] hidden sm:inline">
+          {t.showcase.hint}
+        </span>
+      </div>
+
+      <div
+        class="w-full transition-all duration-300 ease-out"
+        style="perspective: 1400px;"
+      >
+        <div
+          id="preview-screen"
+          class="cursor-pointer block relative rounded-2xl sm:rounded-3xl border border-[#e2e5df] bg-[#fdfdfb] overflow-hidden group will-change-transform shadow-[0_12px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_60px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-150"
+          style="transform: rotateX(22deg) scale(0.92); transform-origin: center bottom; transform-style: preserve-3d;"
+        >
+          <img
+            src="/promo.png"
+            alt="Kiroku Editor Living Canvas Demo"
+            width="1920"
+            height="966"
+            class="w-full h-auto object-cover rounded-2xl sm:rounded-3xl will-change-transform transition-transform duration-300 group-hover:scale-[1.008]"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-5">
+        <a
+          href="https://app.kiroku.xyz"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#e2e5df] bg-[#fdfdfb] text-xs sm:text-sm font-medium text-[#20221f] hover:border-[#56715b]/40 hover:bg-[#e9eee8] transition-all shadow-xs"
+        >
+          <span>{t.showcase.cta}</span>
+          <ArrowRight className="size-3.5 text-[#56715b]" />
+        </a>
+      </div>
+    </section>
+
+    {/* 3. CORE BENEFITS: WHAT YOU CAN DO */}
+    <section id="features" class="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-xs font-semibold mb-3">
+          <Sparkles className="size-3.5 text-[#56715b]" />
+          <span>{t.features.badge}</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-serif font-medium text-[#20221f] mb-3 text-balance">
+          {t.features.title}
+        </h2>
+        <p class="text-xs sm:text-sm text-[#50544f] text-balance">
+          {t.features.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        {/* Benefit 1 */}
+        <div class="p-6 bg-[#fdfdfb] rounded-2xl border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="size-10 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+              <Zap className="size-5" />
+            </div>
+            <h3 class="text-base sm:text-lg font-serif font-medium text-[#20221f] mb-2">
+              {t.features.cards[0].title}
+            </h3>
+            <p class="text-xs text-[#50544f] leading-relaxed">
+              {t.features.cards[0].desc}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#e2e5df]/60 font-mono text-[11px] text-[#56715b]">
+            {t.features.cards[0].footer}
+          </div>
+        </div>
+
+        {/* Benefit 2 */}
+        <div class="p-6 bg-[#fdfdfb] rounded-2xl border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="size-10 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+              <Feather className="size-5" />
+            </div>
+            <h3 class="text-base sm:text-lg font-serif font-medium text-[#20221f] mb-2">
+              {t.features.cards[1].title}
+            </h3>
+            <p class="text-xs text-[#50544f] leading-relaxed">
+              {t.features.cards[1].desc}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#e2e5df]/60 font-mono text-[11px] text-[#56715b]">
+            {t.features.cards[1].footer}
+          </div>
+        </div>
+
+        {/* Benefit 3 */}
+        <div class="p-6 bg-[#fdfdfb] rounded-2xl border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="size-10 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+              <HardDrive className="size-5" />
+            </div>
+            <h3 class="text-base sm:text-lg font-serif font-medium text-[#20221f] mb-2">
+              {t.features.cards[2].title}
+            </h3>
+            <p class="text-xs text-[#50544f] leading-relaxed">
+              {t.features.cards[2].desc}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#e2e5df]/60 font-mono text-[11px] text-[#56715b]">
+            {t.features.cards[2].footer}
+          </div>
+        </div>
+
+        {/* Benefit 4 */}
+        <div class="p-6 bg-[#fdfdfb] rounded-2xl border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="size-10 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+              <Cloud className="size-5" />
+            </div>
+            <h3 class="text-base sm:text-lg font-serif font-medium text-[#20221f] mb-2">
+              {t.features.cards[3].title}
+            </h3>
+            <p class="text-xs text-[#50544f] leading-relaxed">
+              {t.features.cards[3].desc}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#e2e5df]/60 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-[#56715b]">{t.features.cards[3].footer}</span>
+            <a
+              href="https://app.kiroku.xyz/signup"
+              class="text-[#56715b] hover:underline font-semibold inline-flex items-center gap-0.5"
+            >
+              <span>{t.features.cards[3].action}</span>
+              <ArrowRight className="size-3" />
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    {/* 4. WORKSPACE STRUCTURE & HIERARCHY */}
+    <section id="hierarchy" class="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-xs font-semibold mb-3">
+          <Layers className="size-3.5 text-[#56715b]" />
+          <span>{t.hierarchy.badge}</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-serif font-medium text-[#20221f] mb-3 text-balance">
+          {t.hierarchy.title}
+        </h2>
+        <p class="text-xs sm:text-sm text-[#50544f] max-w-xl mx-auto leading-relaxed">
+          {t.hierarchy.subtitle}
+        </p>
+      </div>
+
+      {/* 4-Tier Cards */}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+
+        {/* LEVEL 1: LIBRARY */}
+        <div class="p-6 rounded-2xl bg-[#fdfdfb] border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="font-mono text-[10px] font-bold text-[#38503d] tracking-wider uppercase">{t.hierarchy.levels[0].tag}</span>
+          </div>
+          <div class="size-11 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+            <Building2 className="size-5.5 text-[#56715b]" />
+          </div>
+          <h3 class="font-serif font-medium text-base sm:text-lg text-[#20221f] mb-1">{t.hierarchy.levels[0].name}</h3>
+          <p class="text-xs text-[#50544f] leading-relaxed">
+            {t.hierarchy.levels[0].desc}
+          </p>
+        </div>
+
+        {/* LEVEL 2: BOOK */}
+        <div class="p-6 rounded-2xl bg-[#fdfdfb] border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="font-mono text-[10px] font-bold text-[#38503d] tracking-wider uppercase">{t.hierarchy.levels[1].tag}</span>
+          </div>
+          <div class="size-11 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+            <BookOpen className="size-5.5 text-[#56715b]" />
+          </div>
+          <h3 class="font-serif font-medium text-base sm:text-lg text-[#20221f] mb-1">{t.hierarchy.levels[1].name}</h3>
+          <p class="text-xs text-[#50544f] leading-relaxed">
+            {t.hierarchy.levels[1].desc}
+          </p>
+        </div>
+
+        {/* LEVEL 3: CHAPTER */}
+        <div class="p-6 rounded-2xl bg-[#fdfdfb] border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="font-mono text-[10px] font-bold text-[#38503d] tracking-wider uppercase">{t.hierarchy.levels[2].tag}</span>
+          </div>
+          <div class="size-11 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+            <FolderTree className="size-5.5 text-[#56715b]" />
+          </div>
+          <h3 class="font-serif font-medium text-base sm:text-lg text-[#20221f] mb-1">{t.hierarchy.levels[2].name}</h3>
+          <p class="text-xs text-[#50544f] leading-relaxed">
+            {t.hierarchy.levels[2].desc}
+          </p>
+        </div>
+
+        {/* LEVEL 4: PAGE */}
+        <div class="p-6 rounded-2xl bg-[#fdfdfb] border-2 border-[#56715b]/40 shadow-sm hover:border-[#56715b] transition-all flex flex-col">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="font-mono text-[10px] font-bold text-[#38503d] tracking-wider uppercase">{t.hierarchy.levels[3].tag}</span>
+          </div>
+          <div class="size-11 rounded-xl bg-[#56715b] text-[#f8f8f6] flex items-center justify-center mb-4 shadow-xs">
+            <FileText className="size-5.5" />
+          </div>
+          <h3 class="font-serif font-medium text-base sm:text-lg text-[#20221f] mb-1">{t.hierarchy.levels[3].name}</h3>
+          <p class="text-xs text-[#50544f] leading-relaxed">
+            {t.hierarchy.levels[3].desc}
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    {/* 5. PRIVACY & SYNC: START LOCAL, ADD ACCOUNT ONLY WHEN NEEDED */}
+    <section id="sync" class="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto scroll-mt-20">
+      <div class="p-6 sm:p-9 bg-[#fdfdfb] rounded-3xl border border-[#e2e5df] shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <div class="size-10 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center mb-4">
+              <ShieldCheck className="size-5" />
+            </div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-[#56715b] font-semibold mb-1">
+              {t.sync.badge}
+            </div>
+            <h3 class="text-xl sm:text-3xl font-serif font-medium text-[#20221f] mb-3">
+              {t.sync.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-[#50544f] leading-relaxed mb-6">
+              {t.sync.paragraph}
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="https://app.kiroku.xyz/signup"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#56715b] text-[#f8f8f6] text-xs sm:text-sm font-medium hover:bg-[#56715b]/90 transition-all shadow-xs"
+              >
+                <span>{t.sync.ctaButton}</span>
+                <ArrowRight className="size-3.5" />
+              </a>
+              <span class="text-xs text-[#50544f]">{t.sync.ctaNote}</span>
+            </div>
+          </div>
+
+          {/* Sync Summary Card */}
+          <div class="bg-[#f8f8f6] p-6 rounded-2xl border border-[#e2e5df] lg:w-88 shrink-0 space-y-3 font-mono text-xs">
+            <div class="text-[#20221f] font-semibold pb-1 border-b border-[#e2e5df] flex items-center justify-between">
+              <span>{t.sync.cardTitle}</span>
+              <span class="text-[10px] text-[#56715b]">{t.sync.cardBadge}</span>
+            </div>
+            {t.sync.bullets.map((b) => (
+              <div class="flex items-start gap-2.5 text-[#20221f]">
+                <Check className="size-4 text-[#56715b] shrink-0 mt-0.5" />
+                <span>{b}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 6. TRANSPARENT PRICING */}
+    <section id="pricing" class="py-14 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-xs font-semibold mb-3">
+          <span>{t.pricing.badge}</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-serif font-medium text-[#20221f] mb-3 text-balance">
+          {t.pricing.title}
+        </h2>
+        <p class="text-xs sm:text-sm text-[#50544f] text-balance">
+          {t.pricing.subtitle}
+        </p>
+      </div>
+
+      {/* Pricing Cards Grid */}
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        {/* TIER 1: FREE TIER */}
+        <div class="bg-[#fdfdfb] rounded-2xl border border-[#e2e5df] p-6 sm:p-8 flex flex-col justify-between shadow-sm relative">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-[#50544f] font-semibold">{t.pricing.free.tier}</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-[11px] font-medium">
+                {t.pricing.free.badge}
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-serif font-medium text-[#20221f] mb-1">
+              {t.pricing.free.name}
+            </h3>
+            <p class="text-xs text-[#50544f] mb-6">
+              {t.pricing.free.desc}
+            </p>
+
+            <div class="mb-6 pb-6 border-b border-[#e2e5df]">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl sm:text-4xl font-serif font-bold text-[#20221f]">{t.pricing.free.price}</span>
+                <span class="text-xs sm:text-sm text-[#50544f] font-mono">{t.pricing.free.period}</span>
+              </div>
+              <p class="text-[11px] font-mono text-[#56715b] mt-1 font-medium">
+                {t.pricing.free.highlight}
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-8">
+              <div class="text-xs font-mono font-semibold text-[#20221f] uppercase tracking-wider">
+                {t.pricing.free.includedTitle}
+              </div>
+              <ul class="space-y-2.5 text-xs text-[#50544f]">
+                {t.pricing.free.features.map((f) => (
+                  <li class="flex items-center gap-2">
+                    <Check className="size-4 text-[#56715b] shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs text-[#50544f] font-mono mb-3">
+              {t.pricing.free.reassurance}
+            </p>
+            <a
+              href="https://app.kiroku.xyz"
+              class="w-full h-11 rounded-full border border-[#56715b] text-[#56715b] hover:bg-[#56715b]/10 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-all"
+            >
+              <span>{t.pricing.free.cta}</span>
+              <ArrowRight className="size-4" />
+            </a>
+            <a
+              href="https://app.kiroku.xyz/signup"
+              class="text-center text-xs text-[#56715b] hover:underline font-mono mt-2.5 block"
+            >
+              {t.pricing.free.secondaryCta}
+            </a>
+          </div>
+        </div>
+
+        {/* TIER 2: PLUS */}
+        <div class="bg-[#fdfdfb] rounded-2xl border-2 border-[#56715b] p-6 sm:p-8 flex flex-col justify-between shadow-lg relative">
+          <div class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#56715b] text-[#f8f8f6] font-mono text-[10px] font-bold uppercase tracking-wider shadow-sm">
+            {t.pricing.plus.popular}
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-[#56715b] font-semibold">{t.pricing.plus.tier}</span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-serif font-medium text-[#20221f] mb-1">
+              {t.pricing.plus.name}
+            </h3>
+            <p class="text-xs text-[#50544f] mb-5">
+              {t.pricing.plus.desc}
+            </p>
+
+            {/* Billing Cycle Switcher Tabs */}
+            <div class="bg-[#f1f3ef] p-1 rounded-xl flex items-center gap-1 mb-5 font-mono text-[11px]">
+              <button
+                id="billing-annual-btn"
+                type="button"
+                class="flex-1 py-1.5 px-2 rounded-lg transition-all text-center cursor-pointer bg-[#56715b] text-[#f8f8f6] font-semibold shadow-xs"
+              >
+                {t.pricing.plus.annualTab}
+              </button>
+              <button
+                id="billing-monthly-btn"
+                type="button"
+                class="flex-1 py-1.5 px-2 rounded-lg transition-all text-center cursor-pointer text-[#50544f] hover:text-[#20221f]"
+              >
+                {t.pricing.plus.monthlyTab}
+              </button>
+            </div>
+
+            {/* Price Dynamic Display */}
+            <div class="mb-6 pb-6 border-b border-[#e2e5df]">
+              <div id="pricing-annual-view">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-serif font-bold text-[#20221f]">{t.pricing.plus.annualPrice}</span>
+                  <span class="text-xs sm:text-sm text-[#50544f] font-mono">{t.pricing.plus.annualPeriod}</span>
+                </div>
+                <p class="text-[11px] font-mono text-[#56715b] mt-1.5">
+                  {t.pricing.plus.annualNote}
+                </p>
+              </div>
+
+              <div id="pricing-monthly-view" class="hidden">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-serif font-bold text-[#20221f]">{t.pricing.plus.monthlyPrice}</span>
+                  <span class="text-xs sm:text-sm text-[#50544f] font-mono">{t.pricing.plus.monthlyPeriod}</span>
+                </div>
+                <p class="text-[11px] font-mono text-[#56715b] mt-1.5">
+                  {t.pricing.plus.monthlyNote}
+                </p>
+              </div>
+            </div>
+
+            {/* Features Included List */}
+            <div class="space-y-3 mb-8">
+              <div class="text-xs font-mono font-semibold text-[#20221f] uppercase tracking-wider">
+                {t.pricing.plus.includedTitle}
+              </div>
+              <ul class="space-y-2.5 text-xs text-[#50544f]">
+                {t.pricing.plus.features.map((f) => (
+                  <li class="flex items-center gap-2">
+                    <Check className="size-4 text-[#56715b] shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <a
+            href="https://app.kiroku.xyz/settings/billing"
+            class="w-full h-11 rounded-full bg-[#56715b] text-[#f8f8f6] hover:bg-[#56715b]/90 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-all shadow-md"
+          >
+            <span>{t.pricing.plus.cta}</span>
+            <ArrowRight className="size-4" />
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    {/* 7. CONCISE ROADMAP */}
+    <section id="roadmap" class="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-xs font-semibold mb-3">
+          <Sparkles className="size-3.5 text-[#56715b]" />
+          <span>{t.roadmap.badge}</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-serif font-medium text-[#20221f] mb-3 text-balance">
+          {t.roadmap.title}
+        </h2>
+
+        <p class="text-xs sm:text-sm text-[#50544f] max-w-xl mx-auto leading-relaxed">
+          {t.roadmap.subtitle}
+        </p>
+      </div>
+
+      {/* Clean 3-Card Grid */}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {t.roadmap.cards.map((c, i) => (
+          <div class="p-6 rounded-2xl bg-[#fdfdfb] border border-[#e2e5df] shadow-sm hover:border-[#56715b]/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="size-9 rounded-lg bg-[#e9eee8] text-[#38503d] flex items-center justify-center">
+                  {i === 0 && <Brain className="size-4.5 text-[#56715b]" />}
+                  {i === 1 && <Mic className="size-4.5 text-[#56715b]" />}
+                  {i === 2 && <Key className="size-4.5 text-[#56715b]" />}
+                </div>
+                <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#e9eee8] text-[#38503d] font-semibold">
+                  {c.badge}
+                </span>
+              </div>
+              <h3 class="font-serif font-medium text-base text-[#20221f] mb-1.5">
+                {c.title}
+              </h3>
+              <p class="text-xs text-[#50544f] leading-relaxed">
+                {c.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* 8. CLOSING CALL TO ACTION BANNER */}
+    <section class="py-10 sm:py-16 px-4 sm:px-6 max-w-4xl mx-auto text-center scroll-mt-20">
+      <div class="p-6 sm:p-10 rounded-2xl bg-[#56715b] text-[#f8f8f6] shadow-xl relative overflow-hidden">
+        <div class="relative z-10">
+          <h2 class="text-2xl sm:text-4xl font-serif font-medium mb-3 text-balance">
+            {t.ctaBanner.title}
+          </h2>
+          <p class="text-xs sm:text-base text-[#f8f8f6]/80 max-w-xl mx-auto mb-6 sm:mb-8 text-balance">
+            {t.ctaBanner.subhead}
+          </p>
+          <div class="flex flex-col items-center justify-center gap-3">
+            <a
+              href="https://app.kiroku.xyz"
+              class="w-full xs:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#f8f8f6] text-[#38503d] text-xs sm:text-sm font-semibold hover:bg-[#e9eee8] transition-all flex items-center justify-center gap-2 shadow-md hover:scale-105 active:scale-95"
+            >
+              <span>{t.ctaBanner.cta}</span>
+              <ArrowRight className="size-3.5 sm:size-4 shrink-0" />
+            </a>
+            <p class="text-xs text-[#f8f8f6]/85 font-mono mt-1">
+              {t.ctaBanner.loginPrompt} <a href="https://app.kiroku.xyz/sign-up" class="text-white underline font-semibold hover:text-[#f8f8f6]">{t.ctaBanner.loginLink}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 9. FOOTER */}
+    <footer class="py-8 sm:py-10 px-4 sm:px-6 border-t border-[#e2e5df] text-xs text-[#50544f]">
+      <div class="max-w-5xl mx-auto space-y-6">
+
+        {/* Bug / Support Callout */}
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#fdfdfb] border border-[#e2e5df] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs">
+          <div class="flex items-center gap-2.5">
+            <span class="size-2 rounded-full bg-[#56715b] shrink-0"></span>
+            <p class="text-xs sm:text-sm text-[#50544f]">
+              {t.footer.supportText}{" "}
+              <a
+                href="mailto:support@kiroku.xyz"
+                class="font-medium text-[#20221f] underline hover:text-[#56715b] transition-colors"
+              >
+                support@kiroku.xyz
+              </a>.
+            </p>
+          </div>
+          <a
+            href="mailto:support@kiroku.xyz"
+            class="px-3.5 py-1.5 rounded-full bg-[#e9eee8] hover:bg-[#56715b] hover:text-[#f8f8f6] text-[#38503d] font-mono text-xs font-medium transition-all shrink-0"
+          >
+            {t.footer.contactButton}
+          </a>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left pt-1">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <img
+              src="/animated.svg"
+              alt="Kiroku Logo"
+              width="24"
+              height="24"
+              class="h-6 w-auto object-contain"
+              loading="lazy"
+            />
+            <span class="font-semibold text-[#20221f]">Kiroku</span>
+            <span>• {t.footer.builtBy} <a href="http://ullaskunder.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#56715b]">ullaskunder.com</a></span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 font-mono text-[11px]">
+            <a href={privacyUrl} class="hover:underline hover:text-[#20221f]">
+              {t.footer.privacy}
+            </a>
+            <a href={termsUrl} class="hover:underline hover:text-[#20221f]">
+              {t.footer.terms}
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  {/* Client-side Vanilla JS for Ultra-light Interactivity (0 KB React Overhead) */}
+  <script is:inline>
+    // 1. Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    // Desktop Language Picker Click & Dismiss
+    const langPicker = document.getElementById('lang-picker');
+    const langPickerBtn = document.getElementById('lang-picker-btn');
+    const langPickerDropdown = document.getElementById('lang-picker-dropdown');
+
+    if (langPicker && langPickerBtn && langPickerDropdown) {
+      langPickerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = langPickerDropdown.classList.contains('!opacity-100');
+        if (isOpen) {
+          langPickerDropdown.classList.remove('!opacity-100', '!pointer-events-auto');
+          langPickerBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          langPickerDropdown.classList.add('!opacity-100', '!pointer-events-auto');
+          langPickerBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!langPicker.contains(e.target)) {
+          langPickerDropdown.classList.remove('!opacity-100', '!pointer-events-auto');
+          langPickerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          langPickerDropdown.classList.remove('!opacity-100', '!pointer-events-auto');
+          langPickerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    menuBtn?.addEventListener('click', () => {
+      const isClosed = mobileMenu?.classList.toggle('hidden');
+      if (isClosed) {
+        menuIconOpen?.classList.remove('hidden');
+        menuIconClose?.classList.add('hidden');
+      } else {
+        menuIconOpen?.classList.add('hidden');
+        menuIconClose?.classList.remove('hidden');
+      }
+    });
+
+    mobileMenu?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen?.classList.remove('hidden');
+        menuIconClose?.classList.add('hidden');
+      });
+    });
+
+    // 2. Billing Cycle Switcher
+    const annualBtn = document.getElementById('billing-annual-btn');
+    const monthlyBtn = document.getElementById('billing-monthly-btn');
+    const annualView = document.getElementById('pricing-annual-view');
+    const monthlyView = document.getElementById('pricing-monthly-view');
+
+    annualBtn?.addEventListener('click', () => {
+      annualBtn.className = "flex-1 py-1.5 px-2 rounded-lg transition-all text-center cursor-pointer bg-[#56715b] text-[#f8f8f6] font-semibold shadow-xs";
+      monthlyBtn.className = "flex-1 py-1.5 px-2 rounded-lg transition-all text-center cursor-pointer text-[#50544f] hover:text-[#20221f]";
+      annualView?.classList.remove('hidden');
+      monthlyView?.classList.add('hidden');
+    });
+
+    monthlyBtn?.addEventListener('click', () => {
+      monthlyBtn.className = "flex-1 py-1.5 px-2 rounded-lg transition-all text-center cursor-pointer bg-[#56715b] text-[#f8f8f6] font-semibold shadow-xs";
+      annualBtn.className = "flex-1 py-1.5 px-2 rounded-lg transition-all text-center cursor-pointer text-[#50544f] hover:text-[#20221f]";
+      monthlyView?.classList.remove('hidden');
+      annualView?.classList.add('hidden');
+    });
+
+    // 3. 3D Tilt Scroll Animation & Demo Click
+    const preview = document.getElementById('preview-screen');
+    let isPopping = false;
+
+    if (preview) {
+      preview.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (isPopping) return;
+        isPopping = true;
+        preview.style.transform = 'rotateX(0deg) scale(1.08) translateY(-16px)';
+        preview.classList.add('shadow-[0_40px_100px_rgba(0,0,0,0.28)]', 'border-[#56715b]/50');
+        setTimeout(() => {
+          window.location.href = "https://app.kiroku.xyz";
+        }, 180);
+      });
+
+      const handleScroll = () => {
+        if (isPopping) return;
+        const scrollY = window.scrollY;
+        const maxScroll = 400;
+        const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+        const rotate = 22 * (1 - progress);
+        const scale = 0.92 + 0.08 * progress;
+        preview.style.transform = `rotateX(${rotate}deg) scale(${scale})`;
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+    }
+  </script>
+</Layout>
