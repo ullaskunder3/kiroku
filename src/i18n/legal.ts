@@ -70,25 +70,25 @@ export const legalTranslations: Record<Locale, LegalContent> = {
             "We only collect information strictly necessary to provide, authenticate, and maintain your workspace:",
           ],
           list: [
-            "Account & Authentication: When you register or sign in, we collect your name, email address, and authentication credentials (or basic public profile info from Google OAuth).",
+            "Account & Authentication: When you register or sign in, authentication is securely managed by Clerk (clerk.com). We collect your email address, name, and account identifier. We never see or store your raw passwords.",
             "Documents & Workspace Content: We store and synchronize the books, chapters, pages, markdown text, code blocks, diagrams, and revision histories that you choose to sync.",
             "Technical & Diagnostic Data: Standard technical logs including browser type, operating system, IP address, and crash logs to maintain service reliability.",
             "Information We DO NOT Collect: We do not collect phone numbers, physical addresses, biometric identifiers, or government-issued IDs.",
           ],
         },
         {
-          title: "3. Google API Services & OAuth User Data Compliance",
+          title: "3. Authentication & Account Security (Clerk)",
           content: [
-            "Kiroku allows users to sign in and authenticate using Google OAuth. When you authenticate using Google, Kiroku only accesses basic profile information (name, email address, avatar image, and user identifier) to create and authenticate your account session.",
+            "Kiroku uses Clerk (clerk.com), an industry-leading authentication and user management platform, to provide secure, encrypted sign-in and session management. When you authenticate, your credentials and sessions are handled directly and securely through Clerk's SOC 2 Type II compliant infrastructure.",
           ],
           highlight: {
-            title: "Google Limited Use Disclosure",
-            body: "Kiroku's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements. We do not sell or trade Google user data, nor do we use your documents to train generalized AI/ML models.",
+            title: "Secure Authentication & Data Privacy",
+            body: "We do not sell, rent, or trade your account information to third parties, advertisers, or data brokers, and your private documents are never used to train generalized AI/ML models.",
           },
           list: [
-            "We do not sell, rent, or trade Google user data to third parties, advertisers, or data brokers.",
-            "We do not use Google user data or private documents to train artificial intelligence (AI) models.",
-            "You may revoke Kiroku's access to your Google account anytime via Google Security Settings.",
+            "Authentication sessions, passwordless codes, and tokens are encrypted end-to-end via Clerk.",
+            "We do not sell, rent, or trade user identity data to advertisers or data brokers.",
+            "You can manage, update, or revoke active sessions anytime in your account settings.",
           ],
         },
         {
@@ -130,7 +130,7 @@ export const legalTranslations: Record<Locale, LegalContent> = {
         {
           title: "7. Third-Party Service Providers",
           content: [
-            "We utilize trusted third-party cloud infrastructure providers bound by strict data protection agreements: Cloud infrastructure providers, Turso / LibSQL database, and Google OAuth.",
+            "We utilize trusted third-party cloud infrastructure providers bound by strict data protection agreements: Cloud hosting infrastructure, Turso / LibSQL database, and Clerk (authentication & session management).",
           ],
         },
         {
@@ -246,25 +246,25 @@ export const legalTranslations: Record<Locale, LegalContent> = {
             "当サービスでは、ワークスペースの提供、認証、保守に厳格に必要な情報のみを収集します：",
           ],
           list: [
-            "アカウントおよび認証情報: 登録またはサインイン時にお名前、メールアドレス、認証情報を取得します（Google OAuth を利用する場合は、公開基本プロフィール情報のみ取得します）。",
+            "アカウントおよび認証情報: 登録またはサインイン時の認証は、業界標準の Clerk (clerk.com) により安全に管理されます。お名前、メールアドレス、アカウント識別子を取得しますが、生のパスワードを当方が閲覧または保管することはありません。",
             "ドキュメントおよびワークスペース内容: 複数端末間での同期とバックアップを選択された場合のみ、ノート、ブック、Markdownテキスト、数式、図表、改訂履歴を保存します。",
             "技術・診断データ: サービスの安定性とセキュリティを保つため、ブラウザ種類、OS、IPアドレス、エラーログ等の標準的な技術情報を記録する場合があります。",
             "収集しない情報: 電話番号、住所、生体認証データ、政府発行の身分証明書番号等は一切収集しません。",
           ],
         },
         {
-          title: "3. Google API および OAuth ユーザーデータの遵守",
+          title: "3. 認証とアカウント管理（Clerk）",
           content: [
-            "Kiroku では Google OAuth を利用した安全なサインインが可能です。Google アカウントでの認証時、当サービスはアカウント作成・セッション維持に必要な基本情報（氏名、メールアドレス、アバター画像、固有ID）のみにアクセスします。",
+            "Kiroku では、業界標準の安全な認証およびセッション管理プラットフォームである Clerk (clerk.com) を導入しています。認証時、お客様の認証情報およびセッションは SOC 2 Type II に準拠した Clerk の強固なインフラストラクチャを通じて安全に処理されます。",
           ],
           highlight: {
-            title: "Google 限定使用要件の遵守",
-            body: "Kiroku が Google API から取得した情報の利用および他のアプリへの転送は、限定使用（Limited Use）要件を含む「Google API サービスのユーザーデータに関するポリシー」に厳格に準拠します。Google ユーザーデータを広告主に売却・提供することは一切なく、お客様のノートを AI モデルの学習に使用することもありません。",
+            title: "安全な認証とデータプライバシーの保護",
+            body: "お客様の認証情報やアカウントデータを第三者や広告主に売却・提供することは一切ありません。また、お客様のプライベートなノートを AI/ML モデルの学習に使用することもありません。",
           },
           list: [
-            "Google ユーザーデータを第三者、広告主、データブローカーに売却・賃貸・取引することはありません。",
-            "お客様の非公開ドキュメントを人工知能（AI）や機械学習モデルの訓練に使用することはありません。",
-            "Google のセキュリティ設定画面からいつでも Kiroku へのアクセス権を取り消すことができます。",
+            "認証セッションやワンタイムコードは Clerk によりエンドツーエンドで暗号化されます。",
+            "ユーザーの身元情報やデータを広告主やデータブローカーに売却・取引することはありません。",
+            "アカウント設定からいつでもアクティブなセッションを確認・管理・終了できます。",
           ],
         },
         {
@@ -306,7 +306,7 @@ export const legalTranslations: Record<Locale, LegalContent> = {
         {
           title: "7. 第三者サービス提供者",
           content: [
-            "サービス運用のため、厳格なデータ保護契約を結んだ信頼できるクラウド事業者（ホスティング、Turso / LibSQL データベース、Google OAuth）を利用しています。",
+            "サービス運用のため、厳格なデータ保護契約を結んだ信頼できるクラウド事業者（ホスティング、Turso / LibSQL データベース、Clerk 認証サービス）を利用しています。",
           ],
         },
         {
@@ -422,25 +422,25 @@ export const legalTranslations: Record<Locale, LegalContent> = {
             "我们仅收集提供工作区服务、身份验证及运维保障所必需的信息：",
           ],
           list: [
-            "账户与身份凭证：注册或登录时收集您的姓名、电子邮箱及凭据（如使用 Google OAuth 登录，仅接收公开的基本个人资料）。",
+            "账户与身份凭证：注册与登录认证由业界领先的 Clerk (clerk.com) 安全托管。我们收集您的姓名、电子邮箱及账户唯一标识符，绝不接触或明文存储您的密码。",
             "文档与工作区内容：仅当您选择云端同步时，我们会存储并同步您创建的笔记本、页面、Markdown 文本、数学公式、图表及历史版本。",
             "技术与诊断日志：用于系统可靠性与安全的标准网络日志（浏览器类型、操作系统、IP 地址、故障崩溃报告）。",
             "我们决不收集的信息：我们绝不收集电话号码、家庭地址、生物识别信息或政府身份证件。",
           ],
         },
         {
-          title: "3. Google API 与 OAuth 用户数据规范",
+          title: "3. 身份认证与账户安全（Clerk）",
           content: [
-            "Kiroku 支持通过 Google OAuth 快速安全登录。登录时，Kiroku 仅读取您的基本公开资料（姓名、邮箱、头像及用户识别码）以建立会话。",
+            "Kiroku 采用行业领先的认证与用户管理平台 Clerk (clerk.com) 提供安全加密的登录与会话服务。当您进行身份验证时，凭据和会话将通过符合 SOC 2 Type II 国际合规标准的 Clerk 基础设施安全处理。",
           ],
           highlight: {
-            title: "Google 有限使用声明",
-            body: "Kiroku 对从 Google API 获取信息的使用与流转完全遵循《Google API 服务用户数据政策》（包括有限使用要求）。我们绝不向广告商出售或分发 Google 用户数据，亦绝不将您的私密笔记用于训练公共通用 AI/ML 模型。",
+            title: "高标准安全认证与数据隐私",
+            body: "我们绝不向第三方机构或广告商出售、出租您的身份数据，您的私密笔记与工作区内容也绝不会用于训练公开通用 AI/ML 模型。",
           },
           list: [
-            "绝不向第三方机构、广告商或数据代理商出售或出租 Google 用户数据。",
-            "绝不使用您的个人隐私文档来训练人工智能（AI）模型。",
-            "您可以随时在 Google 安全设置中心撤回对 Kiroku 的授权。",
+            "登录凭证、验证码与会话令牌通过 Clerk 实施端到端加密保护。",
+            "绝不向广告商或数据代理商出售用户身份信息。",
+            "您可以随时在账户设置中心查看、管理或注销已授权的登录设备。",
           ],
         },
         {
@@ -482,7 +482,7 @@ export const legalTranslations: Record<Locale, LegalContent> = {
         {
           title: "7. 第三方基础设施",
           content: [
-            "为确保极速可用性，我们依托签订严格数据协议的优质服务商：合规云基础设施托管、Turso / LibSQL 数据库以及 Google OAuth。",
+            "为确保极速与安全，我们依托签订严格数据协议的优质服务商：合规云基础设施托管、Turso / LibSQL 数据库以及 Clerk 认证与会话管理服务。",
           ],
         },
         {
@@ -598,25 +598,25 @@ export const legalTranslations: Record<Locale, LegalContent> = {
             "Wir erfassen ausschließlich Informationen, die für die Bereitstellung und Absicherung Ihres Arbeitsbereichs zwingend erforderlich sind:",
           ],
           list: [
-            "Konto- und Anmeldedaten: Name, E-Mail-Adresse und Authentifizierungsdaten (bzw. öffentliche Grunddaten bei Google OAuth).",
+            "Konto- und Anmeldedaten: Die Registrierung und Anmeldung wird sicher über Clerk (clerk.com) verwaltet. Wir erfassen Namen, E-Mail-Adresse und Benutzer-ID. Wir haben zu keinem Zeitpunkt Zugriff auf Ihre Klartext-Passwörter.",
             "Dokumente & Inhalte: Bücher, Kapitel, Markdown-Texte, Formeln und Revisionsverläufe werden nur dann gespeichert, wenn Sie die Cloud-Synchronisation aktivieren.",
             "Technische Betriebsdaten: Standard-Serverprotokolle (Browsertyp, Betriebssystem, IP-Adresse, Fehlerberichte) zur Gewährleistung der Stabilität.",
             "Daten, die wir NICHT erheben: Wir erfassen weder Telefonnummern noch Adressen, biometrische Merkmale oder behördliche Ausweisnummern.",
           ],
         },
         {
-          title: "3. Einhaltung der Google API- und OAuth-Nutzerdatenrichtlinien",
+          title: "3. Authentifizierung & Kontosicherheit (Clerk)",
           content: [
-            "Kiroku ermöglicht die sichere Anmeldung über Google OAuth. Hierbei greifen wir lediglich auf minimale Basisprofildaten (Name, E-Mail, Profilbild und Nutzer-ID) zu.",
+            "Kiroku nutzt Clerk (clerk.com), eine führende Plattform für Authentifizierung und Benutzerverwaltung, um verschlüsselte und sichere Anmeldesitzungen bereitzustellen. Ihre Anmeldedaten werden über die SOC 2 Type II-zertifizierte Infrastruktur von Clerk verarbeitet.",
           ],
           highlight: {
-            title: "Google Limited Use Erklärung",
-            body: "Die Nutzung und Weitergabe von Daten aus Google APIs durch Kiroku entspricht den Google API Services User Data Policies (einschließlich Limited Use). Google-Nutzerdaten werden weder verkauft noch für das Training von KI-/ML-Modellen verwendet.",
+            title: "Sichere Authentifizierung & Datenschutz",
+            body: "Wir verkaufen oder vermieten Ihre Identitätsdaten unter keinen Umständen an Dritte oder Werbenetzwerke. Ihre privaten Notizen werden niemals zum Trainieren von KI-Modellen verwendet.",
           },
           list: [
-            "Kein Verkauf oder Handel mit Google-Nutzerdaten an Dritte oder Werbenetzwerke.",
-            "Ihre privaten Notizen werden niemals zum Trainieren von KI-Modellen verwendet.",
-            "Sie können den Zugriff von Kiroku in Ihren Google-Sicherheitseinstellungen jederzeit widerrufen.",
+            "Anmeldesitzungen und Tokens werden über Clerk durchgehend verschlüsselt.",
+            "Kein Verkauf oder Handel mit Benutzerdaten an Werbenetzwerke oder Datenhändler.",
+            "Sie können aktive Sitzungen jederzeit in Ihren Kontoeinstellungen verwalten oder beenden.",
           ],
         },
         {
@@ -658,7 +658,7 @@ export const legalTranslations: Record<Locale, LegalContent> = {
         {
           title: "7. Drittanbieter & Infrastruktur",
           content: [
-            "Zur Bereitstellung nutzen wir vertraglich gebundene, zuverlässige Cloud-Dienste: Hosting-Infrastruktur, Turso / LibSQL Datenbank und Google OAuth.",
+            "Zur Bereitstellung nutzen wir vertraglich gebundene, zuverlässige Cloud-Dienste: Hosting-Infrastruktur, Turso / LibSQL Datenbank und Clerk (Authentifizierung & Kontoverwaltung).",
           ],
         },
         {
