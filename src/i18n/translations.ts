@@ -27,7 +27,9 @@ export const translations = {
     hero: {
       headline: "A quieter place to think, write, and keep your ideas.",
       subhead: "Write in Markdown, work with equations, and organize your notes in a focused workspace. Start in your browser—no install or account required.",
+      audience: "Built for students working with equations, researchers, and developers writing in Markdown.",
       ctaPrimary: "Start writing free",
+      ctaAccount: "Create free account",
       ctaSecondary: "See how sync works",
       reassurance: "Your notes stay on your device unless you choose to sync.",
       chips: {
@@ -149,7 +151,7 @@ export const translations = {
         annualNote: "$84.15 billed annually (saves $35.85/year compared to monthly). Renews annually. Includes applicable taxes.",
         monthlyPrice: "$10.00",
         monthlyPeriod: "/ month",
-        monthlyNote: "Billed monthly. Cancel anytime before your next billing date. Includes applicable taxes.",
+        monthlyNote: "Billed monthly. Cancel anytime with no long-term commitment. Includes applicable taxes.",
         includedTitle: "Everything in Free, plus:",
         features: [
           "Sync workspace across all your devices",
@@ -217,7 +219,9 @@ export const translations = {
     hero: {
       headline: "思考を深め、書き、アイデアを蓄える静かな場所。",
       subhead: "Markdownで書き、数式を自在に扱い、思考をクリアに整理する。ブラウザですぐに使え、インストールやアカウントは不要です。",
+      audience: "数式を扱う学生、研究者、Markdownで思考を整理する開発者のために設計されています。",
       ctaPrimary: "無料で書き始める",
+      ctaAccount: "無料アカウントを作成",
       ctaSecondary: "同期の仕組みを見る",
       reassurance: "同期を選択するまで、ノートはお使いの端末内のみに安全に保存されます。",
       chips: {
@@ -339,7 +343,7 @@ export const translations = {
         annualNote: "年額 $84.15 一括請求（月払いより年間 $35.85 お得）。自動更新・税込。",
         monthlyPrice: "$10.00",
         monthlyPeriod: "/ 月",
-        monthlyNote: "月額請求。次回請求日の前であればいつでも解約可能。税込。",
+        monthlyNote: "月額課金。いつでも解約可能、長期の縛りはありません（税込）。",
         includedTitle: "Freeプランのすべてに加え:",
         features: [
           "全端末間でのワークスペース自動クラウド同期",
@@ -407,7 +411,9 @@ export const translations = {
     hero: {
       headline: "一个更安静的地方，用于思考、记录与沉淀灵感。",
       subhead: "在浏览器中撰写 Markdown、编辑数学公式并清晰整理思路。无需安装，无需注册账户即可立即开始。",
+      audience: "专为书写公式的学生、研究人员以及使用 Markdown 整理思路的开发者设计。",
       ctaPrimary: "免费开始写作",
+      ctaAccount: "免费创建账户",
       ctaSecondary: "了解同步原理",
       reassurance: "除非您选择同步，否则您的笔记仅保留在当前设备中。",
       chips: {
@@ -529,7 +535,7 @@ export const translations = {
         annualNote: "每年计费 $84.15（相比按月订阅立省 $35.85/年）。自动续订，已含税费。",
         monthlyPrice: "$10.00",
         monthlyPeriod: "/ 月",
-        monthlyNote: "按月计费。可在下次扣费前随时取消。已含税费。",
+        monthlyNote: "按月计费。随时可取消，无长期绑定要求（已含税费）。",
         includedTitle: "包含免费版全部功能，加上:",
         features: [
           "工作区全设备无缝云端实时同步",
@@ -597,7 +603,9 @@ export const translations = {
     hero: {
       headline: "Ein ruhigerer Ort zum Nachdenken, Schreiben und Festhalten Ihrer Ideen.",
       subhead: "Schreiben Sie in Markdown, arbeiten Sie mit Formeln und strukturieren Sie Ihre Notizen in einem fokussierten Arbeitsbereich. Direkt im Browser starten – ohne Installation oder Konto.",
+      audience: "Entwickelt für Studierende mit Gleichungen, Forscher und Entwickler, die in Markdown schreiben.",
       ctaPrimary: "Kostenlos losschreiben",
+      ctaAccount: "Kostenloses Konto erstellen",
       ctaSecondary: "So funktioniert die Synchronisation",
       reassurance: "Ihre Notizen bleiben auf Ihrem Gerät, es sei denn, Sie aktivieren die Synchronisation.",
       chips: {
@@ -719,7 +727,7 @@ export const translations = {
         annualNote: "84,15 $ jährlich abgerechnet (spart 35,85 $/Jahr gegenüber monatlich). Verlängert sich jährlich. Inkl. MwSt.",
         monthlyPrice: "10,00 $",
         monthlyPeriod: "/ Monat",
-        monthlyNote: "Monatlich abgerechnet. Jederzeit vor dem nächsten Abrechnungstag kündbar. Inkl. MwSt.",
+        monthlyNote: "Monatlich abgerechnet. Jederzeit kündbar ohne Mindestlaufzeit. Inkl. MwSt.",
         includedTitle: "Alles aus Free, plus:",
         features: [
           "Arbeitsbereich nahtlos auf allen Ihren Geräten synchronisieren",

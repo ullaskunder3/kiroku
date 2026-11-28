@@ -114,7 +114,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
           </div>
 
           <a
-            href="https://app.kiroku.xyz/sign-up"
+            href="https://app.kiroku.xyz/sign-in"
             class="hidden md:inline-block text-xs font-medium text-[#50544f] hover:text-[#20221f] transition-colors px-2 py-1"
           >
             {t.nav.login}
@@ -215,7 +215,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
             <ArrowRight className="size-3.5" />
           </a>
           <a
-            href="https://app.kiroku.xyz/sign-up"
+            href="https://app.kiroku.xyz/sign-in"
             class="w-full py-2 rounded-xl text-center text-[#50544f] hover:text-[#20221f] font-medium"
           >
             {t.nav.login}
@@ -247,8 +247,13 @@ const termsUrl = getLocalizedPath(lang, "/terms");
       </h1>
 
       {/* Subheadline */}
-      <p class="text-sm sm:text-base md:text-lg text-[#50544f] max-w-2xl leading-relaxed font-normal mb-7 sm:mb-9 text-balance">
+      <p class="text-sm sm:text-base md:text-lg text-[#50544f] max-w-2xl leading-relaxed font-normal mb-3 sm:mb-4 text-balance">
         {t.hero.subhead}
+      </p>
+
+      {/* Target Audience / Who It's For */}
+      <p class="text-xs sm:text-sm text-[#7b817a] font-mono max-w-xl mx-auto mb-7 sm:mb-9 text-balance">
+        {t.hero.audience}
       </p>
 
       {/* CTA Button Group */}
@@ -256,18 +261,27 @@ const termsUrl = getLocalizedPath(lang, "/terms");
         <div class="flex flex-col sm:flex-row items-center gap-3">
           <a
             href="https://app.kiroku.xyz"
-            class="w-full sm:w-auto h-12 px-8 rounded-full bg-[#56715b] text-[#f8f8f6] text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#56715b]/90 active:scale-95 transition-all shadow-md hover:shadow-lg whitespace-nowrap"
+            class="w-full sm:w-auto h-12 px-7 rounded-full bg-[#56715b] text-[#f8f8f6] text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#56715b]/90 active:scale-95 transition-all shadow-md hover:shadow-lg whitespace-nowrap"
           >
             <span>{t.hero.ctaPrimary}</span>
             <ArrowRight className="size-4" />
           </a>
 
           <a
+            href="https://app.kiroku.xyz/sign-up"
+            class="w-full sm:w-auto h-12 px-6 rounded-full border border-[#56715b] text-[#56715b] hover:bg-[#56715b]/10 text-sm font-medium flex items-center justify-center gap-2 transition-all whitespace-nowrap"
+          >
+            <span>{t.hero.ctaAccount}</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 text-xs text-[#7b817a]">
+          <a
             href="#sync"
-            class="text-xs sm:text-sm text-[#50544f] hover:text-[#20221f] font-medium px-4 py-2 rounded-full hover:bg-[#e9eee8] transition-colors inline-flex items-center gap-1.5"
+            class="text-xs text-[#50544f] hover:text-[#20221f] font-medium px-2 py-1 rounded-md hover:underline inline-flex items-center gap-1"
           >
             <span>{t.hero.ctaSecondary}</span>
-            <ChevronRight className="size-3.5 text-[#50544f]" />
+            <ChevronRight className="size-3 text-[#50544f]" />
           </a>
         </div>
 
@@ -282,6 +296,25 @@ const termsUrl = getLocalizedPath(lang, "/terms");
         <span class="flex items-center gap-1.5"><Check className="size-3.5 text-[#56715b]" /> {t.hero.chips.math}</span>
         <span class="flex items-center gap-1.5"><Check className="size-3.5 text-[#56715b]" /> {t.hero.chips.offline}</span>
         <span class="flex items-center gap-1.5"><Check className="size-3.5 text-[#56715b]" /> {t.hero.chips.export}</span>
+      </div>
+
+      {/* Social Proof: Product Hunt Badge */}
+      <div class="mt-7 flex justify-center">
+        <a
+          href="https://www.producthunt.com/products/kiroku-2?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-kiroku-2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:opacity-90 transition-opacity"
+        >
+          <img
+            alt="Kiroku - Where speed meets serenity for your writing and ideas. | Product Hunt"
+            width="200"
+            height="54"
+            src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1244708&theme=light&t=1788867838507"
+            class="h-auto w-auto max-w-[80vw] sm:max-w-none"
+            loading="lazy"
+          />
+        </a>
       </div>
     </section>
 
@@ -414,7 +447,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
           <div class="mt-5 pt-3 border-t border-[#e2e5df]/60 flex items-center justify-between font-mono text-[11px]">
             <span class="text-[#56715b]">{t.features.cards[3].footer}</span>
             <a
-              href="https://app.kiroku.xyz/signup"
+              href="https://app.kiroku.xyz/sign-up"
               class="text-[#56715b] hover:underline font-semibold inline-flex items-center gap-0.5"
             >
               <span>{t.features.cards[3].action}</span>
@@ -522,7 +555,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
             </p>
             <div class="flex flex-wrap items-center gap-3">
               <a
-                href="https://app.kiroku.xyz/signup"
+                href="https://app.kiroku.xyz/sign-up"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#56715b] text-[#f8f8f6] text-xs sm:text-sm font-medium hover:bg-[#56715b]/90 transition-all shadow-xs"
               >
                 <span>{t.sync.ctaButton}</span>
@@ -620,7 +653,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
               <ArrowRight className="size-4" />
             </a>
             <a
-              href="https://app.kiroku.xyz/signup"
+              href="https://app.kiroku.xyz/sign-up"
               class="text-center text-xs text-[#56715b] hover:underline font-mono mt-2.5 block"
             >
               {t.pricing.free.secondaryCta}
@@ -704,7 +737,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
           </div>
 
           <a
-            href="https://app.kiroku.xyz/settings/billing"
+            href="https://app.kiroku.xyz/sign-up?redirect_url=%2Fsettings%2Fbilling"
             class="w-full h-11 rounded-full bg-[#56715b] text-[#f8f8f6] hover:bg-[#56715b]/90 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-all shadow-md"
           >
             <span>{t.pricing.plus.cta}</span>
@@ -778,7 +811,7 @@ const termsUrl = getLocalizedPath(lang, "/terms");
               <ArrowRight className="size-3.5 sm:size-4 shrink-0" />
             </a>
             <p class="text-xs text-[#f8f8f6]/85 font-mono mt-1">
-              {t.ctaBanner.loginPrompt} <a href="https://app.kiroku.xyz/sign-up" class="text-white underline font-semibold hover:text-[#f8f8f6]">{t.ctaBanner.loginLink}</a>
+              {t.ctaBanner.loginPrompt} <a href="https://app.kiroku.xyz/sign-in" class="text-white underline font-semibold hover:text-[#f8f8f6]">{t.ctaBanner.loginLink}</a>
             </p>
           </div>
         </div>
