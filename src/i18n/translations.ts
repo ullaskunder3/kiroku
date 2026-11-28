@@ -26,8 +26,8 @@ export const translations = {
     },
     hero: {
       headline: "A quieter place to think, write, and keep your ideas.",
-      subhead: "Write in Markdown, work with equations, and organize your notes in a focused workspace. Start in your browser—no install or account required.",
-      audience: "Built for students working with equations, researchers, and developers writing in Markdown.",
+      subhead: "Write long notes, drafts, and manuscripts in Markdown, with equations when you need them. Start free in your browser—your notes stay on your device.",
+      audience: "Built for anyone writing with equations or Markdown: students, researchers, writers, and developers.",
       ctaPrimary: "Start writing free",
       ctaAccount: "Create free account",
       ctaSecondary: "See how sync works",
@@ -43,6 +43,33 @@ export const translations = {
       badge: "Interactive workspace preview (demo)",
       hint: "Click screen or button below to test",
       cta: "Open live editor",
+    },
+    audiences: {
+      badge: "Tailored For Your Workflow",
+      title: "One calm workspace, built for how you think",
+      subtitle: "Whether you're deriving proofs, structuring a novel, or drafting technical docs—Kiroku gets out of your way.",
+      cards: [
+        {
+          role: "Researchers",
+          desc: "Paper drafts, lab notes, and complex KaTeX math formulas with instant rendering.",
+          tag: "Equations & Proofs",
+        },
+        {
+          role: "Students",
+          desc: "Lecture summaries, course notebooks, and problem sets kept clean without account friction.",
+          tag: "Course Notes",
+        },
+        {
+          role: "Writers",
+          desc: "Structured Book → Chapter → Page hierarchy for long-form manuscripts, essays, and novels.",
+          tag: "Manuscripts & Books",
+        },
+        {
+          role: "Developers",
+          desc: "Syntax-highlighted code blocks, technical documentation, and offline-first reference notes.",
+          tag: "Markdown & Code",
+        },
+      ],
     },
     features: {
       badge: "What You Can Do",
@@ -218,8 +245,8 @@ export const translations = {
     },
     hero: {
       headline: "思考を深め、書き、アイデアを蓄える静かな場所。",
-      subhead: "Markdownで書き、数式を自在に扱い、思考をクリアに整理する。ブラウザですぐに使え、インストールやアカウントは不要です。",
-      audience: "数式を扱う学生、研究者、Markdownで思考を整理する開発者のために設計されています。",
+      subhead: "長文のノート、下書き、論文・原稿をMarkdownと数式で自在に執筆。ブラウザで今すぐ無料で開始—データはお手元の端末内に保管されます。",
+      audience: "数式やMarkdownで書くすべての人へ：学生、研究者、執筆者、そして開発者のためのワークスペース。",
       ctaPrimary: "無料で書き始める",
       ctaAccount: "無料アカウントを作成",
       ctaSecondary: "同期の仕組みを見る",
@@ -235,6 +262,33 @@ export const translations = {
       badge: "実際のワークスペースプレビュー（デモ）",
       hint: "画面または下のボタンをクリックして体験",
       cta: "エディタを体験する",
+    },
+    audiences: {
+      badge: "用途に合わせたワークフロー",
+      title: "思考を邪魔しない、静かで自由な空間",
+      subtitle: "数式の証明、論文・小説の執筆、技術仕様書の作成まで。Kiroku はあなたの集中を支えます。",
+      cards: [
+        {
+          role: "研究者",
+          desc: "論文草稿、実験ノート、複雑な KaTeX 数式の瞬時レンダリングに対応。",
+          tag: "数式 & 論文",
+        },
+        {
+          role: "学生",
+          desc: "講義ノート、演習問題、課題メモを登録不要ですぐに整理・記録。",
+          tag: "講義ノート",
+        },
+        {
+          role: "執筆者・作家",
+          desc: "本 → 章 → ページの明確な階層構造で、長編原稿やエッセイを自在に構築。",
+          tag: "原稿 & 書籍",
+        },
+        {
+          role: "開発者",
+          desc: "シンタックスハイライト付きコードブロック、技術メモ、オフライン参照。",
+          tag: "Markdown & コード",
+        },
+      ],
     },
     features: {
       badge: "できること",
@@ -410,8 +464,8 @@ export const translations = {
     },
     hero: {
       headline: "一个更安静的地方，用于思考、记录与沉淀灵感。",
-      subhead: "在浏览器中撰写 Markdown、编辑数学公式并清晰整理思路。无需安装，无需注册账户即可立即开始。",
-      audience: "专为书写公式的学生、研究人员以及使用 Markdown 整理思路的开发者设计。",
+      subhead: "使用 Markdown 与数学公式自由撰写长篇笔记、草稿与论文。直接在浏览器中免费开始—您的笔记始终保留在本地设备上。",
+      audience: "专为使用公式或 Markdown 写作的群体设计：学生、科研人员、作者与开发者。",
       ctaPrimary: "免费开始写作",
       ctaAccount: "免费创建账户",
       ctaSecondary: "了解同步原理",
@@ -427,6 +481,33 @@ export const translations = {
       badge: "实时工作区交互预览（演示）",
       hint: "点击画面或下方按钮立即体验",
       cta: "打开在线编辑器",
+    },
+    audiences: {
+      badge: "量身定制的思考流",
+      title: "一个专注宁静、契合您思考方式的工作空间",
+      subtitle: "无论是公式推导、长篇小说构思，还是撰写技术文档—Kiroku 都能让您沉浸其中。",
+      cards: [
+        {
+          role: "科研人员",
+          desc: "论文草稿、实验记录与复杂的 KaTeX 数学公式即写即显。",
+          tag: "公式与论证",
+        },
+        {
+          role: "在校学生",
+          desc: "随堂速记、课程笔记与习题整理，无需繁琐注册直接开始。",
+          tag: "课程笔记",
+        },
+        {
+          role: "写作者与创作者",
+          desc: "书籍 → 章节 → 页面清晰四层结构，从容驾驭长篇手稿与专著。",
+          tag: "手稿与专著",
+        },
+        {
+          role: "开发者",
+          desc: "代码块语法高亮、技术速查手册与原生离线 Markdown 文档。",
+          tag: "Markdown 与代码",
+        },
+      ],
     },
     features: {
       badge: "核心能力",
@@ -602,8 +683,8 @@ export const translations = {
     },
     hero: {
       headline: "Ein ruhigerer Ort zum Nachdenken, Schreiben und Festhalten Ihrer Ideen.",
-      subhead: "Schreiben Sie in Markdown, arbeiten Sie mit Formeln und strukturieren Sie Ihre Notizen in einem fokussierten Arbeitsbereich. Direkt im Browser starten – ohne Installation oder Konto.",
-      audience: "Entwickelt für Studierende mit Gleichungen, Forscher und Entwickler, die in Markdown schreiben.",
+      subhead: "Schreiben Sie Notizen, Entwürfe und Manuskripte in Markdown, mit Formeln nach Bedarf. Kostenlos im Browser starten – Ihre Notizen bleiben auf Ihrem Gerät.",
+      audience: "Entwickelt für alle, die mit Formeln oder Markdown schreiben: Studierende, Forschende, Autoren und Entwickler.",
       ctaPrimary: "Kostenlos losschreiben",
       ctaAccount: "Kostenloses Konto erstellen",
       ctaSecondary: "So funktioniert die Synchronisation",
@@ -619,6 +700,33 @@ export const translations = {
       badge: "Interaktive Arbeitsbereich-Vorschau (Demo)",
       hint: "Klicken Sie auf das Bild oder den Button unten zum Testen",
       cta: "Live-Editor öffnen",
+    },
+    audiences: {
+      badge: "Für Ihren Arbeitsablauf",
+      title: "Ein ruhiger Raum, abgestimmt auf Ihre Gedanken",
+      subtitle: "Ob mathematische Beweise, Manuskripte oder technische Dokumentation – Kiroku lässt Sie ungestört arbeiten.",
+      cards: [
+        {
+          role: "Forschende",
+          desc: "Forschungsentwürfe, Laborberichte und KaTeX-Formeln mit sofortigem Rendering.",
+          tag: "Formeln & Beweise",
+        },
+        {
+          role: "Studierende",
+          desc: "Vorlesungsmitschriften, Übungsblätter und Zusammenfassungen ohne Kontozwang.",
+          tag: "Vorlesungsnotizen",
+        },
+        {
+          role: "Autoren",
+          desc: "Klare Buch → Kapitel → Seiten-Hierarchie für Manuskripte, Romane und Abschlussarbeiten.",
+          tag: "Bücher & Manuskripte",
+        },
+        {
+          role: "Entwickler",
+          desc: "Code-Blöcke mit Syntax-Highlighting, technische Dokumentation und Offline-Referenzen.",
+          tag: "Markdown & Code",
+        },
+      ],
     },
     features: {
       badge: "Möglichkeiten",

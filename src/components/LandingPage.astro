@@ -21,6 +21,7 @@ import {
   Menu,
   X,
   Globe,
+  Code,
 } from "lucide-react";
 import { translations, locales, languageNames, type Locale } from "../i18n/translations";
 
@@ -370,6 +371,57 @@ const termsUrl = getLocalizedPath(lang, "/terms");
           <span>{t.showcase.cta}</span>
           <ArrowRight className="size-3.5 text-[#56715b]" />
         </a>
+      </div>
+    </section>
+
+    {/* 2.5 TAILORED WORKFLOWS (THE 4 AUDIENCES) */}
+    <section id="audiences" class="py-8 sm:py-12 px-4 sm:px-6 max-w-5xl mx-auto scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-xs font-semibold mb-3">
+          <BookOpen className="size-3.5 text-[#56715b]" />
+          <span>{t.audiences.badge}</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-serif font-medium text-[#20221f] mb-2 text-balance">
+          {t.audiences.title}
+        </h2>
+        <p class="text-xs sm:text-sm text-[#50544f] text-balance">
+          {t.audiences.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {t.audiences.cards.map((card, idx) => (
+          <div class="p-5 bg-[#fdfdfb] rounded-2xl border border-[#e2e5df] shadow-xs hover:border-[#56715b]/50 hover:shadow-sm transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3.5">
+                <div class="size-9 rounded-xl bg-[#e9eee8] text-[#38503d] flex items-center justify-center group-hover:bg-[#56715b] group-hover:text-white transition-colors">
+                  {idx === 0 && <Brain className="size-4.5" />}
+                  {idx === 1 && <BookOpen className="size-4.5" />}
+                  {idx === 2 && <Feather className="size-4.5" />}
+                  {idx === 3 && <Code className="size-4.5" />}
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#f1f3ef] text-[#38503d] font-medium">
+                  {card.tag}
+                </span>
+              </div>
+              <h3 class="text-base font-serif font-medium text-[#20221f] mb-1.5">
+                {card.role}
+              </h3>
+              <p class="text-xs text-[#50544f] leading-relaxed">
+                {card.desc}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#e2e5df]/60 flex items-center justify-between text-[11px] font-mono">
+              <a
+                href="https://app.kiroku.xyz"
+                class="text-[#56715b] hover:underline font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
+              >
+                <span>Try editor</span>
+                <ChevronRight className="size-3" />
+              </a>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
 
