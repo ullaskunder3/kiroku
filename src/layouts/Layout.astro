@@ -9,13 +9,48 @@ interface Props {
 
 const {
   title = "Kiroku: Minimalist Living Library",
-  description = "A minimalist, high-speed living library for writing, organization, and ideas.",
+  description = "A quiet place to think, write, and keep your ideas. Minimalist Markdown workspace with KaTeX math and local-first privacy.",
   ogImage = "https://kiroku.xyz/og.png",
-  canonicalURL = "https://kiroku.xyz",
+  canonicalURL,
   lang = "en",
 } = Astro.props;
 
 import "../styles/globals.css";
+
+const siteUrl = "https://kiroku.xyz";
+const pathname = Astro.url.pathname;
+
+// Normalize path: e.g. /ja/privacy -> /privacy, /ja -> /
+let cleanPath = pathname.replace(/^\/(ja|zh|de)(\/|$)/, '/');
+if (!cleanPath.startsWith('/')) cleanPath = '/' + cleanPath;
+if (cleanPath.length > 1 && cleanPath.endsWith('/')) {
+  cleanPath = cleanPath.slice(0, -1);
+}
+
+// Current page canonical
+const pageCanonical = canonicalURL || `${siteUrl}${pathname === '/' ? '' : pathname.replace(/\/$/, '')}`;
+
+// Hreflang URLs for international SEO
+const enUrl = `${siteUrl}${cleanPath === '/' ? '' : cleanPath}`;
+const jaUrl = `${siteUrl}/ja${cleanPath === '/' ? '' : cleanPath}`;
+const zhUrl = `${siteUrl}/zh${cleanPath === '/' ? '' : cleanPath}`;
+const deUrl = `${siteUrl}/de${cleanPath === '/' ? '' : cleanPath}`;
+const xDefaultUrl = enUrl;
+
+// OpenGraph Locales
+const ogLocales: Record<string, string> = {
+  en: "en_US",
+  ja: "ja_JP",
+  zh: "zh_CN",
+  de: "de_DE",
+};
+const currentOgLocale = ogLocales[lang] || "en_US";
+const alternateOgLocales = Object.entries(ogLocales)
+  .filter(([k]) => k !== lang)
+  .map(([, v]) => v);
+
+// Only trigger browser detection on the root English landing page
+const isRootPage = cleanPath === '/' && lang === 'en';
 ---
 
 <!doctype html>
@@ -25,7 +60,18 @@ import "../styles/globals.css";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="keywords" content="markdown notes, katex math editor, local-first notes, private notebook, minimal writing workspace, document hierarchy, cloud sync notes, kiroku" />
+
+    {/* Canonical URL */}
+    <link rel="canonical" href={pageCanonical} />
+
+    {/* International Hreflang Tags for Multi-Language SEO */}
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="ja" href={jaUrl} />
+    <link rel="alternate" hreflang="zh" href={zhUrl} />
+    <link rel="alternate" hreflang="de" href={deUrl} />
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
 
     {/* Favicons & Manifest */}
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -35,14 +81,19 @@ import "../styles/globals.css";
 
     {/* Open Graph / Facebook */}
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:url" content={pageCanonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:site_name" content="Kiroku" />
+    <meta property="og:locale" content={currentOgLocale} />
+    {alternateOgLocales.map((loc) => (
+      <meta property="og:locale:alternate" content={loc} />
+    ))}
 
     {/* Twitter */}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={pageCanonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -57,6 +108,71 @@ import "../styles/globals.css";
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    {/* Structured Data (JSON-LD) for Search Engines */}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Kiroku",
+      "alternateName": "Kiroku Living Library",
+      "url": "https://kiroku.xyz",
+      "description": description,
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "category": "Free"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ullas Kunder",
+        "url": "https://ullaskunder.com"
+      },
+      "featureList": [
+        "Local-First Markdown Note Taking",
+        "KaTeX Math & Equation Rendering",
+        "Multi-Device Cloud Synchronization",
+        "Offline-First Writing Capability",
+        "1-Click Markdown & JSON Export"
+      ]
+    })} />
+
+    {/* Smart Browser Language Auto-Detection on Root Page */}
+    {isRootPage && (
+      <script is:inline>
+        (function() {
+          try {
+            // 1. If visitor previously explicitly picked a language, respect it
+            var saved = localStorage.getItem('kiroku_preferred_lang');
+            if (saved) {
+              if (saved !== 'en' && (saved === 'ja' || saved === 'zh' || saved === 'de')) {
+                location.replace('/' + saved);
+              }
+              return;
+            }
+
+            // 2. Ignore web crawlers/bots so Googlebot indexes the clean root URL
+            var ua = navigator.userAgent || '';
+            if (/bot|googlebot|crawler|spider|robot|crawling/i.test(ua)) return;
+
+            // 3. Detect visitor's preferred browser language
+            var navLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            navLang = navLang.toLowerCase();
+
+            if (navLang.indexOf('ja') === 0) {
+              location.replace('/ja');
+            } else if (navLang.indexOf('zh') === 0) {
+              location.replace('/zh');
+            } else if (navLang.indexOf('de') === 0) {
+              location.replace('/de');
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
   </head>
   <body class="min-h-screen bg-[#f8f8f6] text-[#20221f] selection:bg-[#56715b]/20 selection:text-[#20221f]">
     <slot />

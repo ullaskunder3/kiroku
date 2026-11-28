@@ -103,7 +103,8 @@ const termsUrl = getLocalizedPath(lang, "/terms");
                 {locales.map((loc) => (
                   <a
                     href={getLocalizedPath(loc)}
-                    class={`px-3 py-1.5 flex items-center justify-between hover:bg-[#e9eee8] transition-colors ${loc === lang ? 'text-[#56715b] font-bold bg-[#e9eee8]/50' : 'text-[#20221f]'}`}
+                    data-lang={loc}
+                    class={`lang-select-link px-3 py-1.5 flex items-center justify-between hover:bg-[#e9eee8] transition-colors ${loc === lang ? 'text-[#56715b] font-bold bg-[#e9eee8]/50' : 'text-[#20221f]'}`}
                   >
                     <span>{languageNames[loc].nativeName}</span>
                     <span class="text-[10px] text-[#7b817a]">{loc.toUpperCase()}</span>
@@ -198,7 +199,8 @@ const termsUrl = getLocalizedPath(lang, "/terms");
             {locales.map((loc) => (
               <a
                 href={getLocalizedPath(loc)}
-                class={`px-2 py-1 rounded-md text-[11px] font-mono font-medium ${loc === lang ? 'bg-[#56715b] text-[#f8f8f6]' : 'bg-[#e9eee8] text-[#20221f] hover:bg-[#e2e5df]'}`}
+                data-lang={loc}
+                class={`lang-select-link px-2 py-1 rounded-md text-[11px] font-mono font-medium ${loc === lang ? 'bg-[#56715b] text-[#f8f8f6]' : 'bg-[#e9eee8] text-[#20221f] hover:bg-[#e2e5df]'}`}
               >
                 {loc.toUpperCase()}
               </a>
@@ -879,6 +881,18 @@ const termsUrl = getLocalizedPath(lang, "/terms");
     const mobileMenu = document.getElementById('mobile-menu');
     const menuIconOpen = document.getElementById('menu-icon-open');
     const menuIconClose = document.getElementById('menu-icon-close');
+
+    // Language Preference Persistence
+    document.querySelectorAll('.lang-select-link').forEach((link) => {
+      link.addEventListener('click', function() {
+        const selected = this.getAttribute('data-lang');
+        if (selected) {
+          try {
+            localStorage.setItem('kiroku_preferred_lang', selected);
+          } catch (e) {}
+        }
+      });
+    });
 
     // Desktop Language Picker Click & Dismiss
     const langPicker = document.getElementById('lang-picker');

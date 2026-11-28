@@ -1,221 +1,104 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { ArrowLeft, FileText, CheckCircle2, ShieldAlert, Scale, Mail } from "lucide-react";
+import { ArrowLeft, FileText, CheckCircle2, ShieldAlert, Scale, Mail, Globe } from "lucide-react";
 import type { Locale } from "../i18n/translations";
+import { locales, languageNames } from "../i18n/translations";
+import { legalTranslations } from "../i18n/legal";
 
 interface Props {
   lang?: Locale;
 }
 
 const { lang = "en" } = Astro.props;
+const t = legalTranslations[lang]?.terms || legalTranslations.en.terms;
 const homeUrl = lang === "en" ? "/" : `/${lang}`;
 const privacyUrl = lang === "en" ? "/privacy" : `/${lang}/privacy`;
-const lastUpdated = "September 6, 2026";
+
+const getLocalizedPath = (targetLoc: Locale) => {
+  return targetLoc === "en" ? "/terms" : `/${targetLoc}/terms`;
+};
 ---
 
 <Layout
-  title="Terms of Service — Kiroku"
-  description="Terms of Service for Kiroku, the minimalist living documentation library and writing platform. Review terms governing usage, account security, and intellectual property."
+  title={t.metaTitle}
+  description={t.metaDesc}
   lang={lang}
 >
   <main class="min-h-screen bg-[#f8f8f6] text-[#20221f] selection:bg-[#56715b]/20 selection:text-[#20221f] py-12 sm:py-20 px-4 sm:px-6">
     <div class="max-w-3xl mx-auto space-y-10">
       
-      {/* Navigation back */}
-      <div>
+      {/* Top Navigation & Language Switcher */}
+      <div class="flex items-center justify-between">
         <a
           href={homeUrl}
           class="inline-flex items-center gap-2 text-xs font-mono text-[#7b817a] hover:text-[#20221f] transition-colors group"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-          <span>Back to Kiroku</span>
+          <span>{t.backLink}</span>
         </a>
+
+        {/* Language selector */}
+        <div class="flex items-center gap-1.5 font-mono text-xs">
+          <Globe className="size-3.5 text-[#56715b]" />
+          <div class="flex items-center gap-1 bg-[#fdfdfb] p-1 rounded-lg border border-[#e2e5df]">
+            {locales.map((loc) => (
+              <a
+                href={getLocalizedPath(loc)}
+                data-lang={loc}
+                class={`lang-switch-btn px-2 py-0.5 rounded text-[11px] transition-colors ${loc === lang ? 'bg-[#56715b] text-[#f8f8f6] font-semibold' : 'text-[#50544f] hover:text-[#20221f] hover:bg-[#e9eee8]'}`}
+              >
+                {loc.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Header */}
       <header class="space-y-3 border-b border-[#e2e5df] pb-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-xs font-medium">
           <FileText className="size-3.5" />
-          <span>Legal Agreement</span>
+          <span>{t.badge}</span>
         </div>
         <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-[#20221f]">
-          Terms of Service
+          {t.title}
         </h1>
         <p class="text-xs sm:text-sm font-mono text-[#7b817a]">
-          Effective Date: {lastUpdated} • Application: <span class="font-semibold text-[#20221f]">Kiroku (kiroku.xyz)</span>
+          {t.effectiveDate} • Application: <span class="font-semibold text-[#20221f]">Kiroku (kiroku.xyz)</span>
         </p>
       </header>
 
       {/* Content Body */}
       <div class="space-y-10 text-sm sm:text-base leading-relaxed text-[#50544f]">
-        
-        {/* Section 1: Acceptance */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            1. Acceptance of Terms
-          </h2>
-          <p>
-            These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding agreement between you (&ldquo;User&rdquo;, &ldquo;you&rdquo;) and <strong>Ullas Kunder</strong> (&ldquo;Developer&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), governing your access to and use of the <strong>Kiroku</strong> application, website (<a href="https://kiroku.xyz" class="text-[#56715b] underline font-medium">https://kiroku.xyz</a>), and related sync and documentation services (collectively, the &ldquo;Service&rdquo;).
-          </p>
-          <p>
-            By accessing, creating an account on, or using Kiroku, you acknowledge that you have read, understood, and agree to be bound by these Terms and our <a href={privacyUrl} class="text-[#56715b] underline font-medium">Privacy Policy</a>. If you do not agree, do not use the Service.
-          </p>
-        </section>
+        {t.sections.map((section) => (
+          <section class="space-y-4">
+            <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
+              {section.title}
+            </h2>
 
-        {/* Section 2: Eligibility & Account Security */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            2. Eligibility & Account Security
-          </h2>
-          <p>
-            You must be at least 13 years of age (or the legal age of majority in your jurisdiction) to use Kiroku. By using the Service, you represent that you meet this requirement.
-          </p>
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm">
-            <li>You are responsible for maintaining the confidentiality of your account login credentials.</li>
-            <li>You agree to notify us immediately of any unauthorized use or security compromise of your account.</li>
-            <li>You are responsible for all activities that occur under your account.</li>
-          </ul>
-        </section>
+            {section.content.map((text) => (
+              <p>{text}</p>
+            ))}
 
-        {/* Section 3: Intellectual Property & Ownership */}
-        <section class="space-y-4">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            3. User Content & Intellectual Property Ownership
-          </h2>
-          
-          <div class="p-4 bg-[#fdfdfb] rounded-lg border border-[#e2e5df] space-y-2">
-            <div class="flex items-center gap-2 font-semibold text-[#20221f]">
-              <CheckCircle2 className="size-4 text-[#56715b]" />
-              <span>You Own 100% of Your Content</span>
-            </div>
-            <p class="text-xs sm:text-sm text-[#50544f]">
-              All documents, notes, books, chapters, pages, code snippets, diagrams, markdown text, and files you create, upload, or import to Kiroku remain your sole and exclusive property. We claim zero ownership over your intellectual property.
-            </p>
-          </div>
+            {section.list && (
+              <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm pl-2">
+                {section.list.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
 
-          <p class="text-xs sm:text-sm">
-            <strong>Limited License to Operate:</strong> By using Kiroku, you grant us only the limited, revocable, non-exclusive license to host, store, index, format, and synchronize your content solely as required to provide the Service to you. We do not use your private content to train public AI models or monetize your data.
-          </p>
-
-          <p class="text-xs sm:text-sm">
-            <strong>Kiroku Platform Rights:</strong> The Kiroku brand, logo, user interface design, visual styling, source code, and underlying software are the intellectual property of Ullas Kunder and are protected by applicable copyright, trademark, and intellectual property laws.
-          </p>
-        </section>
-
-        {/* Section 4: Acceptable Use & Prohibited Activities */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            4. Acceptable Use Policy
-          </h2>
-          <p>You agree not to misuse the Service. Specifically, you agree not to:</p>
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm">
-            <li>Use the Service for any unlawful, fraudulent, or malicious purpose.</li>
-            <li>Upload or transmit malware, viruses, harmful code, or malicious scripts.</li>
-            <li>Attempt to reverse-engineer, decompile, probe, scan, or breach any security vulnerability of the Service.</li>
-            <li>Engage in automated scraping or rate-limit circumvention that harms the infrastructure or availability for other users.</li>
-            <li>Store content that infringes upon the intellectual property or privacy rights of any third party.</li>
-          </ul>
-        </section>
-
-        {/* Section 5: Subscriptions & Feature Tiers */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            5. Subscriptions, Pricing & Entitlements
-          </h2>
-          <p>
-            Kiroku offers free workspace capabilities alongside optional paid feature tiers (&ldquo;Plus&rdquo;) offering expanded storage, unlimited pages, curated themes, PDF exports, and on-demand cloud synchronization.
-          </p>
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm">
-            <li><strong>Billing:</strong> Fees for paid tiers are billed in advance on a recurring basis as specified at checkout.</li>
-            <li><strong>Cancellation:</strong> You may cancel your subscription at any time. Your access to paid features will continue through the end of your paid billing period.</li>
-            <li><strong>Modifications:</strong> We reserve the right to adjust pricing or feature limits with prior reasonable notice.</li>
-          </ul>
-        </section>
-
-        {/* Section 6: Third-Party Authentication & Services */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            6. Third-Party Integrations & Google OAuth
-          </h2>
-          <p class="text-xs sm:text-sm">
-            When you use third-party authentication (such as Google OAuth) to sign in to Kiroku, your use is also subject to the terms and policies of those respective third parties. Kiroku&rsquo;s handling of Google User Data strictly adheres to the{" "}
-            <a
-              href="https://developers.google.com/terms/api-services-user-data-policy"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#56715b] underline font-medium"
-            >
-              Google API Services User Data Policy
-            </a>.
-          </p>
-        </section>
-
-        {/* Section 7: Disclaimers & Limitation of Liability */}
-        <section class="space-y-4 p-5 sm:p-6 bg-[#f1f3ef] rounded-xl border border-[#e2e5df]">
-          <div class="flex items-center gap-2 text-[#38503d] font-semibold text-base sm:text-lg">
-            <ShieldAlert className="size-5" />
-            <h3>7. Disclaimer of Warranties & Limitation of Liability</h3>
-          </div>
-          <p class="text-xs sm:text-sm uppercase font-mono tracking-wide text-[#7b817a]">
-            Please read this section carefully.
-          </p>
-          <p class="text-xs sm:text-sm">
-            THE SERVICE IS PROVIDED ON AN &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; BASIS WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
-          </p>
-          <p class="text-xs sm:text-sm">
-            TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ULLAS KUNDER OR KIROKU BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF DATA, REVENUE, OR USE ARISING FROM OR IN CONNECTION WITH YOUR USE OF THE SERVICE.
-          </p>
-        </section>
-
-        {/* Section 8: Termination */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            8. Account Suspension & Termination
-          </h2>
-          <p class="text-xs sm:text-sm">
-            You are free to stop using Kiroku at any time and may request deletion of your account. We reserve the right to suspend or terminate your access to the Service at our discretion if you violate these Terms or engage in conduct harmful to other users or the platform.
-          </p>
-        </section>
-
-        {/* Section 9: Governing Law */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f] flex items-center gap-2">
-            <Scale className="size-5 text-[#56715b]" />
-            <span>9. Governing Law & Dispute Resolution</span>
-          </h2>
-          <p class="text-xs sm:text-sm">
-            These Terms shall be governed by and construed in accordance with applicable laws, without regard to its conflict of law principles. Any disputes shall be resolved through good-faith informal negotiations prior to initiating any formal legal proceedings.
-          </p>
-        </section>
-
-        {/* Section 10: Changes to Terms */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            10. Changes to These Terms
-          </h2>
-          <p class="text-xs sm:text-sm">
-            We reserve the right to update or modify these Terms from time to time. When changes are made, we will revise the &ldquo;Effective Date&rdquo; at the top of this page. Continued use of the Service following such updates signifies your acceptance of the revised Terms.
-          </p>
-        </section>
-
-        {/* Section 11: Contact Us */}
-        <section class="space-y-4 pt-4 border-t border-[#e2e5df]">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f] flex items-center gap-2">
-            <Mail className="size-5 text-[#56715b]" />
-            <span>11. Contact Information</span>
-          </h2>
-          <p class="text-xs sm:text-sm">
-            For questions, clarifications, or notices regarding these Terms of Service, please reach out via:
-          </p>
-          <div class="p-4 bg-[#fdfdfb] rounded-lg border border-[#e2e5df] text-xs sm:text-sm space-y-1 font-mono">
-            <p><span class="text-[#7b817a]">Developer:</span> <strong class="text-[#20221f]">Ullas Kunder</strong></p>
-            <p><span class="text-[#7b817a]">Email:</span> <a href="mailto:support@kiroku.xyz" class="text-[#56715b] underline">support@kiroku.xyz</a></p>
-            <p><span class="text-[#7b817a]">Application:</span> <strong class="text-[#20221f]">Kiroku</strong> (<a href="https://kiroku.xyz" class="text-[#56715b] underline">https://kiroku.xyz</a>)</p>
-            <p><span class="text-[#7b817a]">Contact Form:</span> <a href="https://www.ullaskunder.com/contact" target="_blank" rel="noopener noreferrer" class="text-[#56715b] underline">https://www.ullaskunder.com/contact</a></p>
-            <p><span class="text-[#7b817a]">Website:</span> <a href="http://ullaskunder.com/" target="_blank" rel="noopener noreferrer" class="text-[#56715b] underline">http://ullaskunder.com/</a></p>
-          </div>
-        </section>
-
+            {section.callout && (
+              <div class="p-4 bg-[#fdfdfb] rounded-lg border border-[#e2e5df] space-y-1">
+                <div class="flex items-center gap-2 font-semibold text-[#20221f]">
+                  <CheckCircle2 className="size-4 text-[#56715b]" />
+                  <span>{section.callout.title}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#50544f]">{section.callout.body}</p>
+              </div>
+            )}
+          </section>
+        ))}
       </div>
 
       {/* Footer */}
@@ -223,14 +106,24 @@ const lastUpdated = "September 6, 2026";
         <p>© {new Date().getFullYear()} Kiroku. All rights reserved.</p>
         <div class="flex items-center gap-4">
           <a href={privacyUrl} class="hover:text-[#20221f] underline">
-            Privacy Policy
+            {t.privacyLink}
           </a>
           <a href={homeUrl} class="hover:text-[#20221f]">
-            Home
+            {t.homeLink}
           </a>
         </div>
       </footer>
 
     </div>
   </main>
+
+  <script is:inline>
+    // Persist language selection
+    document.querySelectorAll('.lang-switch-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var l = this.getAttribute('data-lang');
+        if (l) localStorage.setItem('kiroku_preferred_lang', l);
+      });
+    });
+  </script>
 </Layout>

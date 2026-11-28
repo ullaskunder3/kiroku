@@ -1,275 +1,122 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { ArrowLeft, ShieldCheck, Lock, UserCheck, Trash2, Mail, ExternalLink } from "lucide-react";
+import { ArrowLeft, ShieldCheck, Lock, UserCheck, Trash2, Mail, ExternalLink, Globe } from "lucide-react";
 import type { Locale } from "../i18n/translations";
+import { locales, languageNames } from "../i18n/translations";
+import { legalTranslations } from "../i18n/legal";
 
 interface Props {
   lang?: Locale;
 }
 
 const { lang = "en" } = Astro.props;
+const p = legalTranslations[lang]?.privacy || legalTranslations.en.privacy;
 const homeUrl = lang === "en" ? "/" : `/${lang}`;
 const termsUrl = lang === "en" ? "/terms" : `/${lang}/terms`;
-const lastUpdated = "September 6, 2026";
+
+const getLocalizedPath = (targetLoc: Locale) => {
+  return targetLoc === "en" ? "/privacy" : `/${targetLoc}/privacy`;
+};
 ---
 
 <Layout
-  title="Privacy Policy — Kiroku"
-  description="Privacy Policy for Kiroku, the minimalist living documentation library and writing platform. Learn how we collect, use, and protect your data."
+  title={p.metaTitle}
+  description={p.metaDesc}
   lang={lang}
 >
   <main class="min-h-screen bg-[#f8f8f6] text-[#20221f] selection:bg-[#56715b]/20 selection:text-[#20221f] py-12 sm:py-20 px-4 sm:px-6">
     <div class="max-w-3xl mx-auto space-y-10">
       
-      {/* Navigation back */}
-      <div>
+      {/* Top Navigation & Language Switcher */}
+      <div class="flex items-center justify-between">
         <a
           href={homeUrl}
           class="inline-flex items-center gap-2 text-xs font-mono text-[#7b817a] hover:text-[#20221f] transition-colors group"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-          <span>Back to Kiroku</span>
+          <span>{p.backLink}</span>
         </a>
+
+        {/* Language selector */}
+        <div class="flex items-center gap-1.5 font-mono text-xs">
+          <Globe className="size-3.5 text-[#56715b]" />
+          <div class="flex items-center gap-1 bg-[#fdfdfb] p-1 rounded-lg border border-[#e2e5df]">
+            {locales.map((loc) => (
+              <a
+                href={getLocalizedPath(loc)}
+                data-lang={loc}
+                class={`lang-switch-btn px-2 py-0.5 rounded text-[11px] transition-colors ${loc === lang ? 'bg-[#56715b] text-[#f8f8f6] font-semibold' : 'text-[#50544f] hover:text-[#20221f] hover:bg-[#e9eee8]'}`}
+              >
+                {loc.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Header */}
       <header class="space-y-3 border-b border-[#e2e5df] pb-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e9eee8] text-[#38503d] font-mono text-xs font-medium">
           <ShieldCheck className="size-3.5" />
-          <span>Privacy & Data Protection</span>
+          <span>{p.badge}</span>
         </div>
         <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-[#20221f]">
-          Privacy Policy
+          {p.title}
         </h1>
         <p class="text-xs sm:text-sm font-mono text-[#7b817a]">
-          Effective Date: {lastUpdated} • Application: <span class="font-semibold text-[#20221f]">Kiroku (kiroku.xyz)</span>
+          {p.effectiveDate} • Application: <span class="font-semibold text-[#20221f]">Kiroku (kiroku.xyz)</span>
         </p>
       </header>
 
       {/* Content Body */}
       <div class="space-y-10 text-sm sm:text-base leading-relaxed text-[#50544f]">
-        
-        {/* Section 1: Overview */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            1. Overview & Core Philosophy
-          </h2>
-          <p>
-            Welcome to <strong>Kiroku</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;), accessible at{" "}
-            <a href="https://kiroku.xyz" class="text-[#56715b] underline font-medium">https://kiroku.xyz</a>, created and operated by{" "}
-            <strong>Ullas Kunder</strong> (<a href="http://ullaskunder.com/" target="_blank" rel="noopener noreferrer" class="text-[#56715b] underline">ullaskunder.com</a>).
-          </p>
-          <p>
-            Kiroku is a serene, high-speed living documentation library and writing environment. We believe that your thoughts, notes, and documentation belong strictly to you. We are committed to transparency, minimal data collection, and robust user privacy.
-          </p>
-        </section>
+        {p.sections.map((section) => (
+          <section class="space-y-4">
+            <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
+              {section.title}
+            </h2>
 
-        {/* Section 2: Information We Collect */}
-        <section class="space-y-4">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            2. Information We Collect
-          </h2>
-          <p>
-            We only collect information strictly necessary to provide, authenticate, and maintain your workspace:
-          </p>
+            {section.content.map((text) => (
+              <p>{text}</p>
+            ))}
 
-          <div class="space-y-3 pl-2 sm:pl-4 border-l-2 border-[#e2e5df]">
-            <div>
-              <h3 class="font-semibold text-[#20221f] text-sm sm:text-base">A. Account & Authentication Information</h3>
-              <p class="text-xs sm:text-sm mt-1">
-                When you register or sign in, we collect your name, email address, and authentication credentials. If you sign in via OAuth providers (such as Google), we receive basic public profile information (such as your name, email address, avatar URL, and Google Account ID).
-              </p>
-            </div>
+            {section.list && (
+              <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm pl-2">
+                {section.list.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
 
-            <div>
-              <h3 class="font-semibold text-[#20221f] text-sm sm:text-base">B. Documents & Workspace Content</h3>
-              <p class="text-xs sm:text-sm mt-1">
-                We store and synchronize the books, chapters, pages, markdown text, code blocks, diagrams, and revision histories that you create inside Kiroku to allow seamless multi-device editing and backup.
-              </p>
-            </div>
-
-            <div>
-              <h3 class="font-semibold text-[#20221f] text-sm sm:text-base">C. Technical & Diagnostic Data</h3>
-              <p class="text-xs sm:text-sm mt-1">
-                When you access Kiroku, we may log standard technical data including browser type, operating system, IP address, device identifiers, and crash logs to monitor service reliability and prevent abuse.
-              </p>
-            </div>
-
-            <div>
-              <h3 class="font-semibold text-[#20221f] text-sm sm:text-base">D. Information We DO NOT Collect</h3>
-              <p class="text-xs sm:text-sm mt-1 text-[#38503d] font-medium">
-                We <strong>do not collect phone numbers</strong>, physical addresses, biometric identifiers, or government-issued IDs.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Google API & OAuth User Data Policy Compliance */}
-        <section class="space-y-4 p-5 sm:p-6 bg-[#f1f3ef] rounded-xl border border-[#e2e5df]">
-          <div class="flex items-center gap-2 text-[#38503d] font-semibold text-base sm:text-lg">
-            <Lock className="size-5" />
-            <h3>3. Google API Services & OAuth User Data Compliance</h3>
-          </div>
-          <p class="text-xs sm:text-sm">
-            Kiroku allows users to sign in and authenticate using Google OAuth. When you authenticate using Google, Kiroku only accesses basic profile information (name, email address, avatar image, and user identifier) to create and authenticate your account session.
-          </p>
-          <div class="bg-[#fdfdfb] p-4 rounded-lg border border-[#e2e5df] text-xs sm:text-sm space-y-2">
-            <p class="font-medium text-[#20221f]">
-              <strong>Google Limited Use Disclosure:</strong>
-            </p>
-            <p class="italic text-[#50544f]">
-              Kiroku&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
-              <a
-                href="https://developers.google.com/terms/api-services-user-data-policy"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-[#56715b] underline font-medium inline-flex items-center gap-1"
-              >
-                Google API Services User Data Policy
-                <ExternalLink className="size-3" />
-              </a>, including the Limited Use requirements.
-            </p>
-          </div>
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[#50544f]">
-            <li>We do not sell, rent, or trade Google user data to third parties, advertisers, or data brokers.</li>
-            <li>We do not use Google user data or your private documents to train generalized artificial intelligence (AI) or machine learning (ML) models.</li>
-            <li>You may revoke Kiroku&rsquo;s access to your Google account at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" class="text-[#56715b] underline">Google Security Settings</a>.</li>
-          </ul>
-        </section>
-
-        {/* Section 4: How We Use Your Information */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            4. How We Use Your Information
-          </h2>
-          <p>We process your information exclusively for the following purposes:</p>
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm">
-            <li>To provide, operate, and maintain your distraction-free documentation workspace.</li>
-            <li>To authenticate your identity and protect against unauthorized access.</li>
-            <li>To save, sync, and restore your documents across your connected devices and sessions.</li>
-            <li>To manage optional subscription tiers (Plus) and feature entitlements.</li>
-            <li>To respond to your support requests and communicate critical security notices.</li>
-          </ul>
-        </section>
-
-        {/* Section 5: Data Storage, Retention & Security */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            5. Data Storage, Retention & Security
-          </h2>
-          <p>
-            We implement industry-standard encryption (HTTPS/TLS in transit and secure database access controls) to safeguard your data.
-          </p>
-          <p class="text-xs sm:text-sm">
-            <strong>Data Retention:</strong> We retain your personal data and documents for as long as your account remains active or as required to fulfill the purposes outlined in this policy. When you delete a page or document, it is immediately removed from your workspace or moved to your designated trash archive.
-          </p>
-        </section>
-
-        {/* Section 6: User Rights & Data Deletion */}
-        <section class="space-y-4">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            6. Your Rights & Data Deletion Process
-          </h2>
-          <p>
-            Regardless of your location (including rights under GDPR, CCPA, and global privacy standards), you have full control over your personal data:
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-            <div class="p-3.5 bg-[#fdfdfb] rounded-lg border border-[#e2e5df]">
-              <div class="font-bold text-[#20221f] mb-1 flex items-center gap-1.5">
-                <UserCheck className="size-3.5 text-[#56715b]" />
-                <span>Access & Export</span>
+            {section.highlight && (
+              <div class="bg-[#f1f3ef] p-4 sm:p-5 rounded-xl border border-[#e2e5df] text-xs sm:text-sm space-y-2">
+                <p class="font-semibold text-[#20221f] flex items-center gap-1.5">
+                  <Lock className="size-4 text-[#56715b]" />
+                  <span>{section.highlight.title}</span>
+                </p>
+                <p class="italic text-[#50544f]">{section.highlight.body}</p>
               </div>
-              <p class="text-[#7b817a] font-sans">
-                Export your documents, markdown files, and workspace archives locally at any time.
-              </p>
-            </div>
+            )}
 
-            <div class="p-3.5 bg-[#fdfdfb] rounded-lg border border-[#e2e5df]">
-              <div class="font-bold text-[#20221f] mb-1 flex items-center gap-1.5">
-                <Trash2 className="size-3.5 text-[#56715b]" />
-                <span>Account & Data Deletion</span>
+            {section.cards && (
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs pt-1">
+                {section.cards.map((card, idx) => (
+                  <div class="p-3.5 bg-[#fdfdfb] rounded-lg border border-[#e2e5df]">
+                    <div class="font-bold text-[#20221f] mb-1 flex items-center gap-1.5">
+                      {idx === 0 ? (
+                        <UserCheck className="size-3.5 text-[#56715b]" />
+                      ) : (
+                        <Trash2 className="size-3.5 text-[#56715b]" />
+                      )}
+                      <span>{card.title}</span>
+                    </div>
+                    <p class="text-[#7b817a] font-sans">{card.desc}</p>
+                  </div>
+                ))}
               </div>
-              <p class="text-[#7b817a] font-sans">
-                Request full deletion of your account, profile, and cloud workspace data.
-              </p>
-            </div>
-          </div>
-          <p class="text-xs sm:text-sm">
-            To request complete deletion of your account and associated data, contact us directly at{" "}
-            <a
-              href="mailto:support@kiroku.xyz"
-              class="text-[#56715b] underline font-medium"
-            >
-              support@kiroku.xyz
-            </a>{" "}
-            or via our{" "}
-            <a
-              href="https://www.ullaskunder.com/contact"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#56715b] underline font-medium"
-            >
-              contact page
-            </a>. Requests are processed promptly within 30 days.
-          </p>
-        </section>
-
-        {/* Section 7: Third-Party Service Providers */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            7. Third-Party Service Providers
-          </h2>
-          <p>
-            We may utilize trusted third-party cloud infrastructure providers to operate the service:
-          </p>
-          <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
-            <li><strong>Hosting & Edge CDN:</strong> Cloud infrastructure providers</li>
-            <li><strong>Database & Edge Persistence:</strong> Turso / LibSQL</li>
-            <li><strong>Authentication:</strong> Better-Auth & Google OAuth</li>
-          </ul>
-          <p class="text-xs sm:text-sm text-[#7b817a]">
-            These third parties are bound by strict data protection agreements and only process data as necessary to perform their respective services.
-          </p>
-        </section>
-
-        {/* Section 8: Children's Privacy */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            8. Children&rsquo;s Privacy
-          </h2>
-          <p class="text-xs sm:text-sm">
-            Kiroku is not directed at children under the age of 13 (or under 16 where applicable by local law), and we do not knowingly collect personal information from children. If you become aware that a child has provided us with personal information without parental consent, please notify us immediately so we can delete the account and associated data.
-          </p>
-        </section>
-
-        {/* Section 9: Updates to this Policy */}
-        <section class="space-y-3">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f]">
-            9. Changes to This Privacy Policy
-          </h2>
-          <p class="text-xs sm:text-sm">
-            We may update this Privacy Policy periodically to reflect enhancements to our service or changes in legal requirements. Any modifications will be posted on this page with an updated &ldquo;Effective Date&rdquo;.
-          </p>
-        </section>
-
-        {/* Section 10: Contact Us */}
-        <section class="space-y-4 pt-4 border-t border-[#e2e5df]">
-          <h2 class="font-serif text-xl sm:text-2xl font-medium text-[#20221f] flex items-center gap-2">
-            <Mail className="size-5 text-[#56715b]" />
-            <span>10. Contact Information</span>
-          </h2>
-          <p class="text-xs sm:text-sm">
-            If you have any questions, feedback, or privacy-related inquiries regarding this Privacy Policy or your personal data, please contact:
-          </p>
-          <div class="p-4 bg-[#fdfdfb] rounded-lg border border-[#e2e5df] text-xs sm:text-sm space-y-1 font-mono">
-            <p><span class="text-[#7b817a]">Developer:</span> <strong class="text-[#20221f]">Ullas Kunder</strong></p>
-            <p><span class="text-[#7b817a]">Email:</span> <a href="mailto:support@kiroku.xyz" class="text-[#56715b] underline">support@kiroku.xyz</a></p>
-            <p><span class="text-[#7b817a]">Service:</span> <strong class="text-[#20221f]">Kiroku</strong> (<a href="https://kiroku.xyz" class="text-[#56715b] underline">https://kiroku.xyz</a>)</p>
-            <p><span class="text-[#7b817a]">Contact Form:</span> <a href="https://www.ullaskunder.com/contact" target="_blank" rel="noopener noreferrer" class="text-[#56715b] underline">https://www.ullaskunder.com/contact</a></p>
-            <p><span class="text-[#7b817a]">Website:</span> <a href="http://ullaskunder.com/" target="_blank" rel="noopener noreferrer" class="text-[#56715b] underline">http://ullaskunder.com/</a></p>
-          </div>
-        </section>
-
+            )}
+          </section>
+        ))}
       </div>
 
       {/* Footer */}
@@ -277,14 +124,24 @@ const lastUpdated = "September 6, 2026";
         <p>© {new Date().getFullYear()} Kiroku. All rights reserved.</p>
         <div class="flex items-center gap-4">
           <a href={termsUrl} class="hover:text-[#20221f] underline">
-            Terms of Service
+            {p.termsLink}
           </a>
           <a href={homeUrl} class="hover:text-[#20221f]">
-            Home
+            {p.homeLink}
           </a>
         </div>
       </footer>
 
     </div>
   </main>
+
+  <script is:inline>
+    // Persist language selection
+    document.querySelectorAll('.lang-switch-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var l = this.getAttribute('data-lang');
+        if (l) localStorage.setItem('kiroku_preferred_lang', l);
+      });
+    });
+  </script>
 </Layout>
