@@ -85,11 +85,10 @@ const isRootPage = cleanPath === '/' && lang === 'en';
     <link rel="alternate" hreflang="de" href={deUrl} />
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
 
-    {/* Favicons & Manifest */}
+    {/* Favicons */}
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
 
     {/* Open Graph / Facebook */}
     <meta property="og:type" content="website" />
@@ -198,6 +197,8 @@ const isRootPage = cleanPath === '/' && lang === 'en';
         })();
       </script>
     )}
+    {/* Deferred Non-critical Manifest to keep Critical Request Chain clean */}
+    <link rel="manifest" href="/manifest.json" />
   </head>
   <body class="min-h-screen bg-[#f8f8f6] text-[#20221f] selection:bg-[#56715b]/20 selection:text-[#20221f]" style="background-color: #f8f8f6; color: #20221f;">
     <slot />

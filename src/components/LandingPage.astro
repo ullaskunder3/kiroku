@@ -1047,18 +1047,32 @@ const termsUrl = getLocalizedPath(lang, "/terms");
         }, 180);
       });
 
-      const handleScroll = () => {
+      let ticking = false;
+      const updateTilt = () => {
         if (isPopping) return;
-        const scrollY = window.scrollY;
+        const scrollY = window.scrollY || window.pageYOffset || 0;
         const maxScroll = 400;
         const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
         const rotate = 22 * (1 - progress);
         const scale = 0.92 + 0.08 * progress;
         preview.style.transform = `rotateX(${rotate}deg) scale(${scale})`;
+        ticking = false;
+      };
+
+      const handleScroll = () => {
+        if (!ticking && !isPopping) {
+          ticking = true;
+          window.requestAnimationFrame(updateTilt);
+        }
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
-      handleScroll();
+      // Defer initial calculation until after initial paint to eliminate forced reflow
+      if (typeof window.requestIdleCallback !== 'undefined') {
+        window.requestIdleCallback(() => window.requestAnimationFrame(updateTilt));
+      } else {
+        setTimeout(() => window.requestAnimationFrame(updateTilt), 60);
+      }
     }
   </script>
 </Layout>
