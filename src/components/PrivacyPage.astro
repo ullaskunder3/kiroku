@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import { ArrowLeft, ShieldCheck, Lock, UserCheck, Trash2, Mail, ExternalLink, Globe } from "lucide-react";
 import type { Locale } from "../i18n/translations";
-import { locales, languageNames } from "../i18n/translations";
+import { locales, languageNames, translations } from "../i18n/translations";
 import { legalTranslations } from "../i18n/legal";
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 const p = legalTranslations[lang]?.privacy || legalTranslations.en.privacy;
+const ui = translations[lang]?.ui || translations.en.ui;
 const homeUrl = lang === "en" ? "/" : `/${lang}`;
 const termsUrl = lang === "en" ? "/terms" : `/${lang}/terms`;
 
@@ -64,7 +65,7 @@ const getLocalizedPath = (targetLoc: Locale) => {
           {p.title}
         </h1>
         <p class="text-xs sm:text-sm font-mono text-[#4a4e49]">
-          {p.effectiveDate} • Application: <span class="font-semibold text-[#20221f]">Kiroku (kiroku.xyz)</span>
+          {p.effectiveDate} • {ui.applicationLabel} <span class="font-semibold text-[#20221f]">Kiroku (kiroku.xyz)</span>
         </p>
       </header>
 
@@ -121,7 +122,7 @@ const getLocalizedPath = (targetLoc: Locale) => {
 
       {/* Footer */}
       <footer class="pt-8 border-t border-[#e2e5df] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#4a4e49]">
-        <p>© {new Date().getFullYear()} Kiroku. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Kiroku. {ui.allRightsReserved}</p>
         <div class="flex items-center gap-4">
           <a href={termsUrl} class="hover:text-[#20221f] underline">
             {p.termsLink}
