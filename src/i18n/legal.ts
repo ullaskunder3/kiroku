@@ -155,7 +155,7 @@ export const legalTranslations: Record<Locale, LegalContent> = {
     },
     terms: {
       metaTitle: "Terms of Service — Kiroku",
-      metaDesc: "Terms of Service for Kiroku, the minimalist living documentation library and writing platform. Review terms governing usage, account security, and intellectual property.",
+      metaDesc: "Terms of Service for Kiroku, the minimalist living documentation library and writing platform. Review usage rules, account security, and IP rights.",
       badge: "Legal Agreement",
       title: "Terms of Service",
       effectiveDate: "Effective Date: September 6, 2026",
@@ -507,7 +507,7 @@ export const legalTranslations: Record<Locale, LegalContent> = {
     },
     terms: {
       metaTitle: "服务条款 — Kiroku",
-      metaDesc: "极简数字知识库与写作空间 Kiroku 的服务条款。了解使用规范、知识产权归属及账户安全条款。",
+      metaDesc: "极简数字知识库与写作空间 Kiroku 的服务条款。详细了解平台使用规范、内容知识产权归属及账户安全相关条款。",
       badge: "法律协议",
       title: "服务条款",
       effectiveDate: "生效日期：2026年9月6日",
@@ -683,7 +683,7 @@ export const legalTranslations: Record<Locale, LegalContent> = {
     },
     terms: {
       metaTitle: "Nutzungsbedingungen — Kiroku",
-      metaDesc: "Nutzungsbedingungen für Kiroku, den minimalistischen Markdown- und Formel-Arbeitsbereich. Erfahren Sie mehr über Nutzungsrechte, Kontosicherheit und geistiges Eigentum.",
+      metaDesc: "Nutzungsbedingungen für Kiroku, den minimalistischen Markdown- und Formel-Arbeitsbereich. Infos zu Nutzungsrechten, Kontosicherheit und geistigem Eigentum.",
       badge: "Rechtliche Vereinbarung",
       title: "Nutzungsbedingungen",
       effectiveDate: "Gültig ab: 6. September 2026",

@@ -37,7 +37,7 @@ export const translations = {
     },
     hero: {
       headline: "A quieter place to think, write, and keep your ideas.",
-      subhead: "Capture daily notes, personal journals, and long-form manuscripts in clean Markdown—with equations ready only when you need them. Start free in your browser; your notes stay on your device.",
+      subhead: "Capture daily notes, personal journals, and long-form manuscripts in clean Markdown, with equations ready only when you need them. Start free in your browser; your notes stay on your device.",
       audience: "Built for daily thinkers, writers, students, developers, and researchers.",
       ctaPrimary: "Start writing free",
       ctaAccount: "Create free account",
@@ -267,7 +267,7 @@ export const translations = {
     },
     hero: {
       headline: "思考を深め、書き、アイデアを蓄える静かな場所。",
-      subhead: "日々のメモや日記、アイデア、長文の原稿をシンプルなMarkdownで記録。必要なときだけ数式も使えます。ブラウザで今すぐ無料で開始—データはお手元の端末内に保管されます。",
+      subhead: "日々のメモや日記、アイデア、長文の原稿をシンプルなMarkdownで記録。必要なときだけ数式も使えます。ブラウザで今すぐ無料で開始でき、データはお手元の端末内に保管されます。",
       audience: "日々の記録を残したい方から、執筆者、学生、開発者、研究者まで。",
       ctaPrimary: "無料で書き始める",
       ctaAccount: "無料アカウントを作成",
@@ -473,7 +473,7 @@ export const translations = {
 
   zh: {
     metaTitle: "Kiroku: 记录、思考与灵感的沉静工作区",
-    metaDesc: "一个安静的地方，用极简 Markdown 记录日常想法、日记与长篇创作——需要时也支持数学公式。",
+    metaDesc: "一个安静的极简 Markdown 笔记与写作工作区，用于记录日常想法、日记与长篇创作——需要时也支持数学公式。",
     ui: {
       skipToContent: "跳转到正文",
       langLabel: "语言:",
@@ -497,7 +497,7 @@ export const translations = {
     },
     hero: {
       headline: "一个更安静的地方，用于思考、记录与沉淀灵感。",
-      subhead: "用纯净的 Markdown 记录日常笔记、随笔与长篇文稿——仅在需要时支持数学公式。直接在浏览器中免费开始，笔记始终保存在本地设备上。",
+      subhead: "用纯净的 Markdown 记录日常笔记、随笔与长篇文稿，仅在需要时支持数学公式。直接在浏览器中免费开始，笔记始终保存在本地设备上。",
       audience: "为日常思考者、写作者、学生、开发者与研究人员打造。",
       ctaPrimary: "免费开始写作",
       ctaAccount: "免费创建账户",
@@ -702,7 +702,7 @@ export const translations = {
   },
 
   de: {
-    metaTitle: "Kiroku: Minimalistischer Arbeitsbereich für Notizen und Ideen",
+    metaTitle: "Kiroku: Minimalistischer Notizen- & Ideen-Workspace",
     metaDesc: "Ein ruhiger Ort für tägliche Notizen, Journale und lange Ideen in Markdown – mit optionaler Mathematikunterstützung bei Bedarf.",
     ui: {
       skipToContent: "Zum Inhalt springen",
@@ -727,7 +727,7 @@ export const translations = {
     },
     hero: {
       headline: "Ein ruhigerer Ort zum Nachdenken, Schreiben und Festhalten Ihrer Ideen.",
-      subhead: "Schreiben Sie tägliche Notizen, Journale und Manuskripte in klarem Markdown – mit Formeln nur dann, wenn Sie sie brauchen. Kostenlos im Browser starten; Ihre Notizen bleiben auf Ihrem Gerät.",
+      subhead: "Schreiben Sie tägliche Notizen, Journale und Manuskripte in klarem Markdown, mit Formeln nur dann, wenn Sie sie brauchen. Kostenlos im Browser starten; Ihre Notizen bleiben auf Ihrem Gerät.",
       audience: "Entwickelt für tägliche Denker, Autoren, Studierende, Entwickler und Forschende.",
       ctaPrimary: "Kostenlos losschreiben",
       ctaAccount: "Kostenloses Konto erstellen",
