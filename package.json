@@ -13,13 +13,13 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/react": "^7.1.10",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "astro": "^7.4.13",
+    "astro": "^7.5.2",
     "eslint": "^9",
     "tailwindcss": "^4",
     "typescript": "^5"
